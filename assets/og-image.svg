@@ -1,8 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><!-- Export this as assets/og-image.png (1200x630) before launch, and update the text. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<!-- Source for og-image.png (1200x630). Re-export after editing. -->
+<style>
+@font-face{font-family:"BC";font-weight:800;src:url(fonts/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"In";font-weight:400 700;src:url(fonts/inter-latin.woff2) format("woff2")}
+.d{font-family:"BC","Arial Narrow",Impact,sans-serif;font-weight:800}
+.b{font-family:"In",Arial,sans-serif}
+</style>
 <rect width="1200" height="630" fill="#0f1b2a"/>
-<g stroke="#f5efe3" stroke-opacity=".06"><path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/></g>
-<text x="80" y="250" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="120" fill="#f5efe3">YOUR HONEY-DO LIST,</text>
-<text x="80" y="370" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="120" fill="#ff6b1a">HANDLED.</text>
-<text x="80" y="460" font-family="Arial, sans-serif" font-size="38" fill="#f5efe3">One call. One list. Done right.</text>
-<text x="80" y="550" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#ff6b1a">EdwardCanFixit · Handyman in NC &amp; SC</text>
+<g stroke="#f5efe3" stroke-opacity=".05"><path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200M0 420h1200M0 490h1200M0 560h1200M70 0v630M140 0v630M210 0v630M280 0v630M350 0v630M420 0v630M490 0v630M560 0v630M630 0v630M700 0v630M770 0v630M840 0v630M910 0v630M980 0v630M1050 0v630M1120 0v630"/></g>
+<rect x="0" y="0" width="1200" height="14" fill="#ff6b1a"/>
+<text x="80" y="118" class="b" font-size="30" font-weight="700" fill="#ff6b1a" letter-spacing="5">EDWARDCANFIXIT</text>
+<text x="76" y="250" class="d" font-size="124" fill="#f5efe3">HANDYMAN IN</text>
+<text x="76" y="368" class="d" font-size="124" fill="#f5efe3">CHARLOTTE, NC</text>
+<text x="80" y="452" class="d" font-size="68" fill="#ff6b1a">SMALL JOBS DONE RIGHT.</text>
+<text x="80" y="540" class="b" font-size="34" font-weight="600" fill="#f5efe3">Text a photo for a free quote · (980) 371-3112</text>
+<g transform="translate(900 150) scale(4.6)" fill="none" stroke="#ff6b1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h26a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8z"/><path d="M8 8 4 12l4 4"/><path d="M20 16v26a2 2 0 0 0 2 2 2 2 0 0 0 2-2V16"/></g>
 </svg>
