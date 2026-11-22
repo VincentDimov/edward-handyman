@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><!-- Export this as assets/og-image.png (1200x630) before launch, and update the text. -->
+<rect width="1200" height="630" fill="#0f1b2a"/>
+<g stroke="#f5efe3" stroke-opacity=".06"><path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/></g>
+<text x="80" y="250" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="120" fill="#f5efe3">YOUR HONEY-DO LIST,</text>
+<text x="80" y="370" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="120" fill="#ff6b1a">HANDLED.</text>
+<text x="80" y="460" font-family="Arial, sans-serif" font-size="38" fill="#f5efe3">One call. One list. Done right.</text>
+<text x="80" y="550" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#ff6b1a">[[BUSINESS NAME]] · Handyman in NC &amp; SC</text>
+</svg>
