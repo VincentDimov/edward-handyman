@@ -8,10 +8,8 @@ Search the folder for `[[` to find anything still open. Tick each item as you go
 - [ ] `[[SITE_URL]]` final site address (also in sitemap.xml and robots.txt)
 
 ## Trust facts (delete the tile or line if not provided)
-- [ ] `[[LICENSE_INSURANCE]]` exact wording, or remove it (hero strip, facts row, footer)
 - [ ] `[[YEARS]]` years of experience (number only), or delete the tile
 - [ ] `[[JOBS_DONE]]` jobs finished (number only), or delete the tile
-- [ ] `[[RESPONSE_TIME]]` for example "1 business day"
 
 ## Service area
 - [ ] `[[SERVICE_CITY_1]]` … `[[SERVICE_CITY_8]]` as `City, ST`
