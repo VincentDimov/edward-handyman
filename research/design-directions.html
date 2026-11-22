@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designriktningar för EdwardCanFixit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#eceef2;--fg:#14202e;--muted:#4a5565;--card:#fff;--line:#d9dde3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+  .top{max-width:1440px;margin:0 auto;padding:40px 24px 8px}
+  .top h1{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 Inter,sans-serif;margin:0 0 .4rem;letter-spacing:-.02em}
+  .top p{margin:0 0 .6rem;color:var(--muted);max-width:80ch}
+  .note{display:inline-block;margin-top:.4rem;padding:.35rem .7rem;border-radius:8px;background:#fff7e6;border:1px solid #f0d49a;color:#6b4b00;font-size:.9rem}
+  .dirs{display:grid;gap:28px;max-width:1440px;margin:0 auto;padding:24px}
+  .dir{display:grid;grid-template-columns:1fr;background:var(--card);border-radius:22px;box-shadow:0 14px 34px -20px rgba(15,27,42,.5);overflow:hidden}
+  @media (min-width:1100px){.dir{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dir .right{border-left:1px solid var(--line);padding:10px 0}}
+  .left{padding-bottom:16px}
+  .dir-head{padding:22px 22px 6px}
+  .tag{display:inline-block;font:700 .75rem Inter;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .6rem;border-radius:99px;background:#e9edf3;color:#334}
+  .tag.rec{background:#14202e;color:#ffd27a}
+  .dir h2{margin:.6rem 0 .2rem;font:800 1.6rem/1.15 Inter;letter-spacing:-.01em}
+  .mood{margin:0 0 .8rem;color:var(--muted)}
+  .sec{padding:12px 22px}
+  .sec h3{margin:0 0 .5rem;font:700 .78rem Inter;letter-spacing:.12em;text-transform:uppercase;color:#6a7382}
+  .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .sw div{border-radius:12px;height:64px;padding:6px;display:flex;align-items:flex-end;font:600 .68rem/1.2 Inter;border:1px solid rgba(0,0,0,.08)}
+  .sw span{background:rgba(255,255,255,.85);color:#14202e;padding:2px 4px;border-radius:5px}
+  .type .big{margin:0;line-height:1}
+  .type .small{margin:.4rem 0 0;color:var(--muted);font-size:.92rem}
+  ul.pc{margin:0;padding-left:1.1rem}
+  ul.pc li{margin:.2rem 0}
+  .best{margin:0;font-weight:600}
+
+  /* ---------- browser + phone frames ---------- */
+  .frame{border-radius:14px;overflow:hidden;border:1px solid #c9ced6;box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
+  .bar{height:22px;background:#e4e7ec;display:flex;align-items:center;gap:5px;padding:0 8px}
+  .bar i{width:8px;height:8px;border-radius:50%;background:#c3c8d0;display:block}
+  .mock{position:relative;aspect-ratio:16/9;overflow:hidden;font-size:10px}
+  .mrow{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
+  .phone .x{margin-top:8px;font-size:8px}
+  .phone .x span{display:inline-block;margin:0 3px 3px 0;padding:2px 6px;border-radius:99px;font-weight:600}
+  .phone{border:7px solid #111;border-radius:26px;overflow:hidden;background:#fff;position:relative;aspect-ratio:9/19}
+  .phone .bottom{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.4fr 1fr;gap:5px;padding:6px}
+  .phone .bottom span{border-radius:99px;font:800 8px/1 Inter;text-transform:uppercase;letter-spacing:.04em;display:grid;place-items:center;height:24px}
+  @media (max-width:640px){.mrow{grid-template-columns:1fr}.mrow .phone{width:62%;justify-self:center}}
+
+  /* ---------- A: Workshop ---------- */
+  .A{--navy:#0f1b2a;--or:#ff6b1a;--paper:#f5efe3;background:var(--navy);color:var(--paper);padding:14px 16px;background-image:linear-gradient(rgba(245,239,227,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,239,227,.05) 1px,transparent 1px);background-size:16px 16px}
+  .A .nav{display:flex;justify-content:space-between;align-items:center;font:800 13px 'Barlow Condensed';letter-spacing:.06em;color:var(--or)}
+  .A .nav b{background:var(--or);color:var(--navy);border-radius:99px;padding:3px 9px;font-size:10px}
+  .A .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:14px;align-items:center}
+  .A .eye{font:700 8px Inter;letter-spacing:.16em;color:var(--or);margin:0 0 4px}
+  .A h4{font:800 27px/.92 'Barlow Condensed';text-transform:uppercase;margin:0 0 6px}
+  .A h4 em{font-style:normal;color:var(--or)}
+  .A .sub{font-size:9px;color:#b9c5d3;margin:0 0 8px}
+  .A .b1{display:inline-block;background:var(--or);color:var(--navy);font:800 10px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em;border-radius:99px;padding:6px 10px;margin:0 4px 5px 0}
+  .A .b2{display:inline-block;border:1.5px solid var(--paper);font:800 10px 'Barlow Condensed';text-transform:uppercase;border-radius:99px;padding:5px 10px}
+  .A .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .A .chips span{font-size:8px;font-weight:600;padding:2px 6px;border:1px solid rgba(245,239,227,.3);border-radius:99px}
+  .A .chips .ph{border-style:dashed;color:#ffd2b3}
+  .A .msg{background:#16273a;border:1px solid rgba(245,239,227,.18);border-radius:16px;padding:8px}
+  .A .msg p{margin:0 0 5px;font-size:8px;line-height:1.35;padding:5px 7px;border-radius:10px;max-width:90%}
+  .A .msg .in{background:#223a55}
+  .A .msg .out{background:var(--or);color:var(--navy);margin-left:auto;font-weight:600}
+  .A .msg .img{height:44px;border-radius:9px;margin:0 0 5px;background:repeating-linear-gradient(135deg,#3a4655 0 6px,#33404e 6px 12px);display:grid;place-items:center;font-size:7px;color:#cfd6df}
+  .A .msg small{display:block;text-align:center;font-size:7px;color:#8fa0b4}
+  .pA{background:#0f1b2a;color:#f5efe3;padding:10px 9px}
+  .pA h4{font:800 22px/.92 'Barlow Condensed';text-transform:uppercase;margin:16px 0 6px}
+  .pA h4 em{font-style:normal;color:#ff6b1a}
+  .pA .bottom{background:rgba(15,27,42,.96)}
+  .pA .bottom span:first-child{background:#ff6b1a;color:#0f1b2a}
+  .pA .bottom span:last-child{background:#f5efe3;color:#0f1b2a}
+
+  /* ---------- B: Honey & Navy ---------- */
+  .B{--navy:#0f1b2a;--honey:#f2a93b;--cream:#faf5ec;--clay:#9c4421;background:var(--cream);color:var(--navy);padding:14px 16px}
+  .B .nav{display:flex;justify-content:space-between;align-items:center;font:700 13px Fraunces;color:var(--navy)}
+  .B .nav b{font:700 9px Inter;background:var(--navy);color:var(--cream);border-radius:99px;padding:4px 9px}
+  .B .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px;align-items:center}
+  .B .eye{font:600 8px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 5px}
+  .B h4{font:800 25px/1 Fraunces;letter-spacing:-.01em;margin:0 0 7px}
+  .B h4 em{font-style:italic;font-weight:700;background:linear-gradient(transparent 62%,rgba(242,169,59,.55) 62%)}
+  .B .sub{font-size:9px;color:#4a5565;margin:0 0 9px}
+  .B .b1{display:inline-block;background:var(--honey);color:var(--navy);font:700 9px Inter;border-radius:12px;padding:7px 10px;margin:0 4px 5px 0;box-shadow:0 4px 10px -6px rgba(156,68,33,.8)}
+  .B .b2{display:inline-block;border:1.5px solid var(--navy);font:700 9px Inter;border-radius:12px;padding:6px 10px}
+  .B .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .B .chips span{font-size:8px;font-weight:600;padding:2px 6px;background:#fff;border:1px solid #eadfcd;border-radius:99px}
+  .B .chips .ph{border-style:dashed;color:var(--clay)}
+  .B .collage{position:relative;height:150px}
+  .B .p1,.B .p2{position:absolute;border-radius:16px;display:grid;place-items:center;font:600 7px Inter;color:#fff;text-align:center;padding:6px;box-shadow:0 10px 20px -12px rgba(15,27,42,.6)}
+  .B .p1{inset:0 34px 26px 0;background:linear-gradient(135deg,#c9884a,#7a4a2a)}
+  .B .p2{width:84px;height:84px;right:0;bottom:0;background:linear-gradient(135deg,#3b5671,#1d2f44);border:3px solid var(--cream)}
+  .B .noteC{position:absolute;left:-6px;bottom:-4px;background:#fff;border-radius:10px;padding:6px 8px;font:italic 600 9px Fraunces;transform:rotate(-3deg);box-shadow:0 8px 16px -10px rgba(0,0,0,.6)}
+  .pB{background:#faf5ec;color:#0f1b2a;padding:10px 9px}
+  .pB h4{font:800 21px/1 Fraunces;margin:16px 0 6px}
+  .pB h4 em{font-style:italic;background:linear-gradient(transparent 62%,rgba(242,169,59,.55) 62%)}
+  .pB .pp{height:70px;border-radius:12px;background:linear-gradient(135deg,#c9884a,#7a4a2a);margin-top:8px}
+  .pB .bottom{background:rgba(250,245,236,.97);border-top:1px solid #eadfcd}
+  .pB .bottom span:first-child{background:#f2a93b;color:#0f1b2a}
+  .pB .bottom span:last-child{background:#0f1b2a;color:#faf5ec}
+
+  /* ---------- C: Concierge ---------- */
+  .C{--navy:#0f1b2a;--coral:#ff7a45;--soft:#f4f6f9;background:#fff;color:var(--navy);padding:14px 16px;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+  .C .nav{display:flex;justify-content:space-between;align-items:center;font:800 12px 'Plus Jakarta Sans'}
+  .C .nav b{font:700 9px 'Plus Jakarta Sans';background:var(--navy);color:#fff;border-radius:99px;padding:4px 9px}
+  .C .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:16px;align-items:center}
+  .C h4{font:800 25px/1.02 'Plus Jakarta Sans';letter-spacing:-.03em;margin:0 0 6px}
+  .C .sub{font-size:9px;color:#4a5565;margin:0 0 8px}
+  .C .search{display:flex;align-items:center;gap:6px;background:var(--soft);border:1.5px solid #dfe4ea;border-radius:14px;padding:7px 8px;font-size:9px;color:#6a7382}
+  .C .search b{margin-left:auto;background:var(--coral);color:var(--navy);border-radius:10px;padding:5px 8px;font-size:9px}
+  .C .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .C .chips span{font-size:8px;font-weight:700;padding:3px 7px;background:var(--soft);border-radius:99px}
+  .C .steps{background:var(--soft);border-radius:16px;padding:9px}
+  .C .steps div{display:flex;align-items:center;gap:7px;background:#fff;border-radius:11px;padding:7px;margin-bottom:6px;font-size:8.5px;font-weight:600;box-shadow:0 6px 14px -12px rgba(0,0,0,.6)}
+  .C .steps i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:8px;flex:none}
+  .C .trust{display:flex;gap:8px;margin-top:8px;font-size:8px;font-weight:700;color:#4a5565}
+  .pC{background:#fff;color:#0f1b2a;padding:10px 9px;font-family:'Plus Jakarta Sans'}
+  .pC h4{font:800 20px/1.02 'Plus Jakarta Sans';letter-spacing:-.03em;margin:16px 0 6px}
+  .pC .search{background:#f4f6f9;border:1.5px solid #dfe4ea;border-radius:12px;padding:7px;font-size:8px;color:#6a7382;margin-top:6px}
+  .pC .bottom{background:rgba(255,255,255,.97);border-top:1px solid #e4e7ec}
+  .pC .bottom span:first-child{background:#ff7a45;color:#0f1b2a}
+  .pC .bottom span:last-child{background:#0f1b2a;color:#fff}
+
+  .shared{max-width:1440px;margin:0 auto 48px;padding:0 24px}
+  .shared div{background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 10px 26px -20px rgba(15,27,42,.5)}
+  .shared h2{margin:0 0 .4rem;font:800 1.2rem Inter}
+  .shared ul{margin:.2rem 0 0;padding-left:1.1rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Tre designriktningar för EdwardCanFixit</h1>
+  <p>Samma innehåll och samma konverteringsfunktioner i alla tre: "Text a photo for a free quote", Call, honey-do-listan, en offertväg i 3 steg, sticky mobilfält och "Jobs I don't take". Det som skiljer är känsla, färg, typografi och bildstil.</p>
+  <span class="note">Mockups med platshållare. Inga riktiga foton, betyg eller siffror är påhittade. Streckade chips visar var riktigt innehåll ska in.</span>
+</header>
+
+<main class="dirs">
+
+  <!-- ===== A ===== -->
+  <article class="dir">
+    <div class="left">
+    <div class="dir-head">
+      <span class="tag">Riktning A</span>
+      <h2>Workshop: modig och energisk</h2>
+      <p class="mood">Verkstad, ritning och precision. Stora kondenserade versaler, signalorange och linjeteckningar som ritar sig själva. En vidareutveckling av dagens sajt, mer premium.</p>
+    </div>
+    <div class="sec">
+      <div class="mrow">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock A">
+            <div class="nav">EDWARDCANFIXIT <b>CALL</b></div>
+            <div class="hero">
+              <div>
+                <p class="eye">ONE CALL. ONE LIST. DONE RIGHT.</p>
+                <h4>Handyman in Charlotte: <em>small jobs done right.</em></h4>
+                <p class="sub">Furniture assembly, repairs and installs. Clear price before I start.</p>
+                <span class="b1">Text a photo for a free quote</span><span class="b2">Call</span>
+                <div class="chips"><span>✓ Free estimates</span><span>✓ Open 7 days</span><span class="ph">★ Google rating</span></div>
+              </div>
+              <div class="msg">
+                <p class="in">Hi Edward! Our deck railing is loose. Photo attached.</p>
+                <div class="img">photo</div>
+                <p class="out">Thanks! I can fix that. You'll get a clear price before I start.</p>
+                <small>Example conversation</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone pA">
+          <div style="font:800 11px 'Barlow Condensed';color:#ff6b1a;letter-spacing:.06em">EDWARDCANFIXIT</div>
+          <h4>Handyman in Charlotte: <em>small jobs done right.</em></h4>
+          <div style="font-size:8px;color:#b9c5d3">✓ Free estimates · ✓ Open 7 days</div><div class="x" style="margin-top:10px"><div style="background:#16273a;border-radius:12px;padding:6px"><p style="margin:0 0 4px;background:#223a55;border-radius:8px;padding:4px 6px;font-size:7.5px">Our deck railing is loose. Photo attached.</p><div style="height:40px;border-radius:8px;background:repeating-linear-gradient(135deg,#3a4655 0 6px,#33404e 6px 12px)"></div><p style="margin:4px 0 0 18px;background:#ff6b1a;color:#0f1b2a;border-radius:8px;padding:4px 6px;font-size:7.5px;font-weight:600">I can fix that. Clear price before I start.</p></div><p style="font-size:7px;color:#8fa0b4;text-align:center;margin:3px 0 0">Example conversation</p></div>
+          <div class="bottom"><span>Text a photo</span><span>Call</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="right">
+    <div class="sec">
+      <h3>Färger</h3>
+      <div class="sw">
+        <div style="background:#0f1b2a"><span>#0f1b2a bas</span></div>
+        <div style="background:#ff6b1a"><span>#ff6b1a CTA</span></div>
+        <div style="background:#f5efe3"><span>#f5efe3 papper</span></div>
+        <div style="background:#a34100"><span>#a34100 text</span></div>
+        <div style="background:#16273a"><span>#16273a kort</span></div>
+      </div>
+      <p class="small" style="margin:.5rem 0 0;font-size:.85rem;color:#4a5565">CTA: marinblå text på orange, 6,1:1 kontrast (AA).</p>
+    </div>
+    <div class="sec type">
+      <h3>Typografi</h3>
+      <p class="big" style="font:800 2.2rem 'Barlow Condensed';text-transform:uppercase">Small jobs. Done right.</p>
+      <p class="small" style="font-family:Inter">Barlow Condensed (rubriker, knappar) + Inter (brödtext). Redan self-hostade.</p>
+    </div>
+    <div class="sec">
+      <h3>Bildstil</h3>
+      <p style="margin:0">Riktiga foton med hög kontrast och orange ram eller duoton. Linjeteckningar av verktyg när foto saknas. Ritningsrutnät som textur.</p>
+    </div>
+    <div class="sec">
+      <h3>För / emot</h3>
+      <ul class="pc"><li>+ Snabbast att bygga, starkast igenkänning mot dagens sajt</li><li>+ Mest "action", och den orange CTA:n syns överallt</li><li>− Kan kännas tuff och kall för äldre kunder</li><li>− Orange används redan av vissa kedjor och marknadsplatser</li></ul>
+    </div>
+    <div class="sec"><p class="best">Passar bäst: unga husägare, hyresvärdar, mäklare som vill ha snabbhet.</p></div>
+    </div>
+  </article>
+
+  <!-- ===== B ===== -->
+  <article class="dir">
+    <div class="left">
+    <div class="dir-head">
+      <span class="tag rec">Riktning B · min rekommendation</span>
+      <h2>Honey &amp; Navy: varm hantverkskänsla</h2>
+      <p class="mood">Den lokala hantverkaren man litar på, med proffsigt utförande. Varm krämbotten, en "honungsgul" CTA som knyter an till honey-do-listan, en mjuk serif för personlighet och stora, rundade fotokort. Edwards ansikte och röst i centrum.</p>
+    </div>
+    <div class="sec">
+      <div class="mrow">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock B">
+            <div class="nav">EdwardCanFixit <b>Call (980) 371-3112</b></div>
+            <div class="hero">
+              <div>
+                <p class="eye">Your handyman in Charlotte, NC</p>
+                <h4>Small jobs, <em>done right.</em></h4>
+                <p class="sub">I'm Edward. Text me a photo of what needs fixing and you'll get a clear price before I start.</p>
+                <span class="b1">Text a photo for a free quote</span><span class="b2">Call</span>
+                <div class="chips"><span>✓ Free estimates</span><span>✓ Open 7 days</span><span class="ph">★ Google rating</span></div>
+              </div>
+              <div class="collage">
+                <div class="p1">PHOTO: Edward at work<br>(real photo)</div>
+                <div class="p2">PHOTO: finished job</div>
+                <div class="noteC">"One call. One list. Done right." – Edward</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone pB">
+          <div style="font:700 11px Fraunces">EdwardCanFixit</div>
+          <h4>Small jobs, <em>done right.</em></h4>
+          <div style="font-size:8px;color:#4a5565">I'm Edward, your Charlotte handyman.</div>
+          <div class="pp"></div><div class="x"><span style="background:#fff;border:1px solid #eadfcd">✓ Free estimates</span><span style="background:#fff;border:1px solid #eadfcd">✓ Open 7 days</span><span style="border:1px dashed #9c4421;color:#9c4421">★ Google rating</span></div><div style="margin-top:8px;background:#fff;border-radius:10px;padding:6px 8px;font:italic 600 8px Fraunces;transform:rotate(-2deg);box-shadow:0 6px 12px -9px rgba(0,0,0,.6)">"One call. One list. Done right." – Edward</div>
+          <div class="bottom"><span>Text a photo</span><span>Call</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="right">
+    <div class="sec">
+      <h3>Färger</h3>
+      <div class="sw">
+        <div style="background:#0f1b2a"><span>#0f1b2a bas</span></div>
+        <div style="background:#f2a93b"><span>#f2a93b CTA</span></div>
+        <div style="background:#faf5ec"><span>#faf5ec kräm</span></div>
+        <div style="background:#9c4421"><span>#9c4421 text</span></div>
+        <div style="background:#e8ddc8"><span>#e8ddc8 linjer</span></div>
+      </div>
+      <p class="small" style="margin:.5rem 0 0;font-size:.85rem;color:#4a5565">CTA: marinblå text på honung, 8,2:1 kontrast (AAA). Lergult (#9c4421) används för accenttext på ljus botten.</p>
+    </div>
+    <div class="sec type">
+      <h3>Typografi</h3>
+      <p class="big" style="font:800 2.2rem Fraunces">Small jobs, <i style="font-weight:700">done right.</i></p>
+      <p class="small" style="font-family:Inter">Fraunces (rubriker, kursiv för betoning) + Inter (brödtext och knappar). Båda fria att self-hosta.</p>
+    </div>
+    <div class="sec">
+      <h3>Bildstil</h3>
+      <p style="margin:0">Varmt dagsljus, händer och verktyg, trä och texturer. Rundade fotokort (24 px) med mjuk skugga. Edwards porträtt stort. Tills riktiga foton finns: stämningsbilder av verktyg och hem (märkta STOCK), aldrig "Edwards jobb".</p>
+    </div>
+    <div class="sec">
+      <h3>För / emot</h3>
+      <ul class="pc"><li>+ Skiljer sig mest från röda kedjor och vita marknadsplatser</li><li>+ Varm och personlig, vilket bygger förtroende hos nervösa husägare och äldre</li><li>+ "Honey" knyter ihop färgen med honey-do-listan</li><li>− Kräver bra foton för full effekt (Edwards porträtt är viktigt)</li><li>− Mer omarbete av nuvarande design</li></ul>
+    </div>
+    <div class="sec"><p class="best">Passar bäst: familjer, äldre som vill bo kvar hemma, nyinflyttade, alla som vill ha "en person man litar på".</p></div>
+    </div>
+  </article>
+
+  <!-- ===== C ===== -->
+  <article class="dir">
+    <div class="left">
+    <div class="dir-head">
+      <span class="tag">Riktning C</span>
+      <h2>Concierge: ren och app-snabb</h2>
+      <p class="mood">Bokning i fokus, som en app. Ljus och luftig, en enda geometrisk sans, korallaccent. Heron är själva offertvägen: "What needs fixing?", chips och foto i ett och samma kort.</p>
+    </div>
+    <div class="sec">
+      <div class="mrow">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock C">
+            <div class="nav">EdwardCanFixit <b>Call</b></div>
+            <div class="hero">
+              <div>
+                <h4>What needs fixing in your home?</h4>
+                <p class="sub">Charlotte handyman. Pick a job, add a photo, get a clear price.</p>
+                <div class="search">📷 Describe it or add a photo… <b>Get quote →</b></div>
+                <div class="chips"><span>Furniture assembly</span><span>TV mounting</span><span>Drywall</span><span>Deck repair</span></div>
+                <div class="trust"><span>✓ Free estimates</span><span>✓ Open 7 days</span></div>
+              </div>
+              <div class="steps">
+                <div><i>1</i> Pick the job</div>
+                <div><i>2</i> Add a photo</div>
+                <div><i>3</i> Get a clear price</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone pC">
+          <div style="font:800 11px 'Plus Jakarta Sans'">EdwardCanFixit</div>
+          <h4>What needs fixing?</h4>
+          <div class="search">📷 Describe it or add a photo…</div><div class="x"><span style="background:#f4f6f9">Furniture assembly</span><span style="background:#f4f6f9">TV mounting</span><span style="background:#f4f6f9">Drywall</span><span style="background:#f4f6f9">Deck repair</span></div><div style="margin-top:8px;background:#f4f6f9;border-radius:12px;padding:6px;font-size:8px;font-weight:700"><div style="background:#fff;border-radius:8px;padding:5px;margin-bottom:4px">1 · Pick the job</div><div style="background:#fff;border-radius:8px;padding:5px;margin-bottom:4px">2 · Add a photo</div><div style="background:#fff;border-radius:8px;padding:5px">3 · Get a clear price</div></div>
+          <div class="bottom"><span>Text a photo</span><span>Call</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="right">
+    <div class="sec">
+      <h3>Färger</h3>
+      <div class="sw">
+        <div style="background:#0f1b2a"><span>#0f1b2a bas</span></div>
+        <div style="background:#ff7a45"><span>#ff7a45 CTA</span></div>
+        <div style="background:#ffffff"><span>#ffffff yta</span></div>
+        <div style="background:#f4f6f9"><span>#f4f6f9 kort</span></div>
+        <div style="background:#b23c12"><span>#b23c12 text</span></div>
+      </div>
+      <p class="small" style="margin:.5rem 0 0;font-size:.85rem;color:#4a5565">CTA: marinblå text på korall, cirka 6,7:1 kontrast (AA).</p>
+    </div>
+    <div class="sec type">
+      <h3>Typografi</h3>
+      <p class="big" style="font:800 2.1rem 'Plus Jakarta Sans';letter-spacing:-.03em">Small jobs. Done right.</p>
+      <p class="small" style="font-family:'Plus Jakarta Sans'">Plus Jakarta Sans i alla vikter (en familj). Fri att self-hosta.</p>
+    </div>
+    <div class="sec">
+      <h3>Bildstil</h3>
+      <p style="margin:0">Få foton, mest ikoner, UI-kort och små illustrationer. Fungerar bäst utan foton, men blir lätt opersonlig.</p>
+    </div>
+    <div class="sec">
+      <h3>För / emot</h3>
+      <ul class="pc"><li>+ Kortast väg till offert, väldigt tydlig</li><li>+ Ser modern och snabb ut, och fungerar utan foton</li><li>− Liknar TaskRabbit, Thumbtack och TIDY: tappar "en person jag litar på"</li><li>− Mindre värme och personlighet</li></ul>
+    </div>
+    <div class="sec"><p class="best">Passar bäst: tekniskt vana kunder och fastighetsförvaltare med många småjobb.</p></div>
+    </div>
+  </article>
+</main>
+
+<section class="shared">
+  <div>
+    <h2>Ingår oavsett riktning</h2>
+    <ul>
+      <li>Hero: rubrik (vad + för vem + var), primär CTA "Text a photo for a free quote", sekundär Call, trovärdighetsrad direkt under (bara sanna signaler).</li>
+      <li>Offertväg i 3 steg: välj tjänst → beskriv eller fota → skicka (sms eller formulär), med bekräftelse och svarstidslöfte när Edward har bekräftat det.</li>
+      <li>Honey-do-listan, förenklad och snyggare. Prisankare per tjänst (du fyller i siffrorna). Garanti, process och FAQ som tar bort invändningar.</li>
+      <li>Sticky Text/Call på mobil och sticky Call i headern på desktop. Fler lokala landningssidor (smart home m.fl.).</li>
+      <li>Kvalitetsportar: Lighthouse 95+, WCAG 2.1 AA, fungerar utan JS för kontakt och CTA, integritetsvänlig mätning.</li>
+    </ul>
+  </div>
+</section>
+</body>
+</html>
