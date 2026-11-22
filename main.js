@@ -9,8 +9,8 @@
     business: 'EdwardCanFixit',
     phone: '+19803713112',
     email: '[[EMAIL]]',
-    city: '[[CITY]]',
-    state: '[[STATE]]',
+    city: 'Charlotte',
+    state: 'NC',
     url: '[[SITE_URL]]'
   };
 

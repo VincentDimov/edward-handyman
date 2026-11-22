@@ -3,7 +3,6 @@
 Search the folder for `[[` to find anything still open. Tick each item as you go.
 
 ## Identity and contact
-- [ ] `[[CITY]]` and `[[STATE]]` home base (for example `Charlotte` and `NC`)
 - [ ] `[[EMAIL]]`
 - [ ] `[[SITE_URL]]` final site address (also in sitemap.xml and robots.txt)
 
