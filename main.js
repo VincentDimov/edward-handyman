@@ -1,13 +1,13 @@
 /* Edward's digital business card. No dependencies.
-   Placeholders like [[PHONE_E164]] are replaced with find-and-replace across the folder (see README). */
+   Placeholders like +19803713112 are replaced with find-and-replace across the folder (see README). */
 (() => {
   'use strict';
 
   const CONFIG = {
     first: 'Edward',
-    last: '[[LAST NAME]]',
-    business: '[[BUSINESS NAME]]',
-    phone: '[[PHONE_E164]]',
+    last: '',
+    business: 'EdwardCanFixit',
+    phone: '+19803713112',
     email: '[[EMAIL]]',
     city: '[[CITY]]',
     state: '[[STATE]]',
@@ -283,7 +283,7 @@
     const v = [
       'BEGIN:VCARD', 'VERSION:3.0',
       `N:${CONFIG.last};${CONFIG.first};;;`,
-      `FN:${CONFIG.first} ${CONFIG.last}`,
+      `FN:${(CONFIG.first + ' ' + CONFIG.last).trim()}`,
       `ORG:${CONFIG.business}`,
       'TITLE:Handyman',
       `TEL;TYPE=CELL,VOICE:${CONFIG.phone}`,
