@@ -19,6 +19,7 @@ Datum: 22 november 2026. Ingenting på sajten har ändrats i den här fasen.
 | [04-designriktningar.md](04-designriktningar.md) | Tre riktningar i text |
 | [design-directions.html](design-directions.html) | **Visuell jämförelse av de tre riktningarna.** Öppna i webbläsaren. |
 | [05-fotolista.md](05-fotolista.md) | Exakt vilka foton Edward ska ta och skicka |
+| [06-designbeslut.md](06-designbeslut.md) | Valet: TaskRabbit-färger och symboler × dagens Edward-sajt. Vad som togs, vad som inte kopierades, kvalitetsresultat |
 | [kallor.md](kallor.md) | Alla källor |
 
 ## Sammanfattning

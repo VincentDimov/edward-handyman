@@ -15,7 +15,7 @@
 
     // ---- Fill in when you have it. '' keeps it hidden. ----
     email: '',          // e.g. 'edward@example.com' → email buttons and links appear
-    responseTime: '',   // e.g. '2 hours' → "I reply within 2 hours." under the form
+    responseTime: '',   // e.g. '2 hours' → "I reply within 2 hours." in the quote form (only if it's true!)
     guarantee: '',      // exact guarantee wording Edward stands behind → shown in Why Edward + FAQ
     license: '',        // exact licensing/insurance wording → shown in Why Edward + FAQ
     price: {
@@ -34,6 +34,7 @@
     ['[[JOB_TITLE_3]]', '[[DESCRIBE THE JOB]]']
   ];
 
+  const ICONS = 'assets/icons.svg';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -44,6 +45,26 @@
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   };
+  const NS = 'http://www.w3.org/2000/svg';
+  const icon = id => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'i');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', `${ICONS}#${id}`);
+    svg.appendChild(use);
+    return svg;
+  };
+
+  /* ---------- in-page links: render every section first so the jump lands in the right place ---------- */
+  const fullRender = () => document.documentElement.classList.add('cv-off');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.origin !== location.origin || a.pathname !== location.pathname) return;
+    fullRender();
+  }, true);
+  addEventListener('hashchange', fullRender);
 
   /* ---------- toast ---------- */
   let toastT;
@@ -58,7 +79,7 @@
 
   /* ---------- lightweight conversion tracking ----------
      Sends events to whichever analytics is installed (Vercel Web Analytics, GA4 or Plausible).
-     Does nothing if none is installed. */
+     Does nothing if none is installed. No cookies are set by this code. */
   function track(name, data = {}) {
     try {
       if (typeof window.va === 'function') window.va('event', { name, data });
@@ -111,33 +132,17 @@
     rv.forEach(e => io.observe(e));
   }
 
-  /* ---------- hero scroll story ---------- */
-  const hero = $('#top');
-  const frame = $('#s-frame'), screw = $('#s-screw'), crack = $('#s-crack'),
-        patch = $('#s-patch'), check = $('#s-check');
-  if (hero && frame && screw && crack && patch && check && !reduce) {
-    const scene = p => {
-      const e = 1 - Math.pow(1 - p, 3);
-      frame.style.transform = `rotate(${(-11 * (1 - e)).toFixed(2)}deg)`;
-      screw.style.transform = `rotate(${(p * 720).toFixed(1)}deg)`;
-      const heal = clamp((p - 0.3) / 0.5);
-      crack.style.opacity = (1 - heal).toFixed(3);
-      patch.style.opacity = heal.toFixed(3);
-      patch.style.transform = `scale(${(0.6 + 0.4 * heal).toFixed(3)})`;
-      check.style.opacity = clamp((p - 0.85) / 0.15).toFixed(3);
-    };
+  /* ---------- hero: gentle parallax on the photo collage (desktop, motion allowed) ---------- */
+  const depth = $$('[data-depth]');
+  if (depth.length && !reduce && matchMedia('(min-width: 980px)').matches) {
     let ticking = false;
-    const update = () => {
+    const paint = () => {
       ticking = false;
-      const r = hero.getBoundingClientRect();
-      const denom = Math.max(r.height - innerHeight, innerHeight * 0.6);
-      scene(clamp(-r.top / denom));
+      const y = scrollY;
+      if (y > innerHeight * 1.5) return;
+      depth.forEach(el => { el.style.transform = `translate3d(0,${(y * parseFloat(el.dataset.depth)).toFixed(1)}px,0)`; });
     };
-    addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    addEventListener('resize', update);
-    update();
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
   }
 
   /* ---------- service cards: expand/collapse ---------- */
@@ -148,57 +153,98 @@
     $('.t', b).textContent = open ? 'See the jobs' : 'Hide the jobs';
   }));
 
-  /* ---------- honey-do list builder ---------- */
-  const chipsRoot = $('#chips'), padList = $('#pad-list');
-  if (chipsRoot && padList) {
-    const SHOW = 5;            // chips shown per group before "+ N more"
+  /* ---------- honey-do list builder (tabs + chips + list) ---------- */
+  const chipsRoot = $('#chips'), padList = $('#pad-list'), tabsEl = $('#b-tabs');
+  if (chipsRoot && padList && tabsEl) {
     const KEY = 'ecf-honeydo';
+    const builder = $('#builder');
     const selected = new Map(); // id -> label
     const chips = [];
+    const tabs = [];
     const empty = $('#pad-empty'), count = $('#b-count'), sms = $('#b-sms'), mail = $('#b-mail');
     const nameIn = $('#b-name'), townIn = $('#b-town'), q = $('#b-q'), hint = $('#b-hint');
     const chipById = id => chipsRoot.querySelector(`.chip[data-id="${id}"]`);
 
     $$('#fix .card').forEach((card, ci) => {
+      const title = $('h3', card).textContent.trim();
+      const use = $('.pc-ico use', card);
+      const iconId = card.dataset.icon || (use ? use.getAttribute('href').split('#')[1] : 'i-list');
+
+      // tab
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'b-tab';
+      tab.id = `b-tab-${ci}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', `chips-${ci}`);
+      tab.setAttribute('aria-selected', String(ci === 0));
+      tab.tabIndex = ci === 0 ? 0 : -1;
+      const bl = document.createElement('span');
+      bl.className = `bl c${(ci % 5) + 1}`;
+      bl.setAttribute('aria-hidden', 'true');
+      bl.appendChild(icon(iconId));
+      const lbl = document.createElement('span');
+      lbl.textContent = card.dataset.tab || title;
+      const n = document.createElement('span');
+      n.className = 'b-n';
+      n.hidden = true;
+      n.setAttribute('aria-hidden', 'true');
+      tab.append(bl, lbl, n);
+      tabsEl.appendChild(tab);
+      tabs.push({ tab, n, ci, label: lbl.textContent });
+
+      // panel
       const group = document.createElement('div');
-      group.className = 'group';
+      group.className = 'group' + (ci === 0 ? ' active' : '');
+      group.id = `chips-${ci}`;
+      group.setAttribute('role', 'tabpanel');
+      group.setAttribute('aria-labelledby', tab.id);
       const h = document.createElement('h3');
-      h.textContent = $('h3', card).textContent;
+      h.className = 'g-title';
+      h.textContent = title;
       const wrap = document.createElement('div');
       wrap.className = 'chips';
-      wrap.id = `chips-${ci}`;
-      wrap.setAttribute('role', 'group');
-      wrap.setAttribute('aria-label', h.textContent);
-      const items = $$('li', card);
-      items.forEach((li, i) => {
+      $$('li', card).forEach((li, i) => {
         const label = li.textContent.trim();
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'chip' + (i >= SHOW ? ' extra' : '');
+        b.className = 'chip';
         b.setAttribute('aria-pressed', 'false');
         b.dataset.id = `c${ci}-${i}`;
+        b.dataset.cat = ci;
         b.textContent = label;
         b.addEventListener('click', () => toggleChip(b));
         wrap.appendChild(b);
         chips.push({ b, group, text: label.toLowerCase() });
       });
       group.append(h, wrap);
-      if (items.length > SHOW) {
-        const n = items.length - SHOW;
-        const more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'more-btn';
-        more.textContent = `+ ${n} more`;
-        more.setAttribute('aria-expanded', 'false');
-        more.setAttribute('aria-controls', wrap.id);
-        more.addEventListener('click', () => {
-          const open = group.classList.toggle('open');
-          more.setAttribute('aria-expanded', String(open));
-          more.textContent = open ? 'Show fewer' : `+ ${n} more`;
-        });
-        group.appendChild(more);
-      }
       chipsRoot.appendChild(group);
+    });
+
+    /* tabs: click + arrow keys (automatic activation) */
+    const selectTab = (i, focus) => {
+      tabs.forEach(t => {
+        const on = t.ci === i;
+        t.tab.setAttribute('aria-selected', String(on));
+        t.tab.tabIndex = on ? 0 : -1;
+        $(`#chips-${t.ci}`).classList.toggle('active', on);
+      });
+      if (focus) tabs[i].tab.focus();
+      tabs[i].tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    tabs.forEach(t => {
+      t.tab.addEventListener('click', () => selectTab(t.ci, false));
+      t.tab.addEventListener('keydown', e => {
+        const last = tabs.length - 1;
+        let to = null;
+        if (e.key === 'ArrowRight') to = t.ci === last ? 0 : t.ci + 1;
+        else if (e.key === 'ArrowLeft') to = t.ci === 0 ? last : t.ci - 1;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = last;
+        if (to === null) return;
+        e.preventDefault();
+        selectTab(to, true);
+      });
     });
 
     const listText = () => [...selected.values()].map(l => '• ' + l).join('\n');
@@ -209,20 +255,27 @@
     }
 
     function refresh() {
-      const n = selected.size;
-      empty.hidden = n > 0;
-      count.textContent = n ? `${n} job${n > 1 ? 's' : ''} on your list` : 'Your list is empty';
-      [sms, mail].forEach(a => a && a.setAttribute('aria-disabled', String(n === 0)));
+      const total = selected.size;
+      empty.hidden = total > 0;
+      count.textContent = total ? `${total} job${total > 1 ? 's' : ''} on your list` : 'Your list is empty';
+      [sms, mail].forEach(a => a && a.setAttribute('aria-disabled', String(total === 0)));
       const body = message();
       sms.href = smsHref(body);
       if (mail && CONFIG.email) {
         mail.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Quote request: honey-do list')}&body=${encodeURIComponent(body)}`;
       }
+      // per-tab counters
+      tabs.forEach(t => {
+        const k = [...selected.keys()].filter(id => id.startsWith(`c${t.ci}-`)).length;
+        t.n.hidden = k === 0;
+        t.n.textContent = k;
+        t.tab.setAttribute('aria-label', k ? `${t.label}, ${k} on your list` : t.label);
+      });
       const f = $('#f-list'), note = $('#f-list-note');
       if (f) f.value = [...selected.values()].join('; ');
       if (note) {
-        note.hidden = n === 0;
-        note.textContent = n ? `Your honey-do list (${n} job${n > 1 ? 's' : ''}) will be included.` : '';
+        note.hidden = total === 0;
+        note.textContent = total ? `Your honey-do list (${total} job${total > 1 ? 's' : ''}) will be included.` : '';
       }
       store.set(KEY, [...selected.entries()]);
     }
@@ -272,7 +325,7 @@
       refresh();
     }
 
-    /* search + add your own */
+    /* search across all tabs + add your own */
     const STOP = new Set(['and', 'the', 'for', 'with', 'my', 'in', 'of', 'to', 'an', 'on', 'fix', 'fixing', 'repair', 'repairs', 'install', 'replace', 'need', 'new', 'old', 'some', 'help']);
     const words = s => s.toLowerCase().split(/[^a-z0-9]+/)
       .filter(w => w.length > 1 && !STOP.has(w))
@@ -281,6 +334,7 @@
       const ws = words(q.value);
       const on = ws.length > 0;
       chipsRoot.classList.toggle('searching', on);
+      if (builder) builder.classList.toggle('searching', on);
       $$('.group', chipsRoot).forEach(g => g.classList.remove('has-match'));
       let n = 0;
       chips.forEach(c => {
@@ -393,8 +447,7 @@
   /* ---------- NC + SC map with a Charlotte-area close-up ---------- */
   const map = $('#map');
   if (map) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const P = ([lon, lat]) => [(lon + 84.6) * 100, (36.9 - lat) * 120];
+    const P =([lon, lat]) => [(lon + 84.6) * 100, (36.9 - lat) * 120];
     const mk = (tag, attrs = {}, parent = map) => {
       const n = document.createElementNS(NS, tag);
       for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -549,28 +602,58 @@
   $$('[data-action="vcard"]').forEach(b => b.addEventListener('click', vcard));
   $$('[data-action="share"]').forEach(b => b.addEventListener('click', share));
 
-  /* ---------- quote form ---------- */
+  /* ---------- 3-step quote request ---------- */
   const form = $('#estimate');
   if (form) {
     const loadedAt = Date.now();
     const endpoint = (form.getAttribute('action') || '').trim();
     const live = /^https:\/\//.test(endpoint);
-    const msg = $('#f-msg'), btn = $('#f-submit'), done = $('#f-done');
+    const msg = $('#f-msg'), btn = $('#f-submit'), done = $('#f-done'), countEl = $('#q-count');
+    const steps = $$('.q-step', form);
+    const bar = $$('.q-progress li', form);
     const say = (t, cls) => { msg.textContent = t; msg.className = 'form-msg ' + (cls || ''); };
-    const REQUIRED = { name: 'your name', phone: 'a phone number', town: 'your town', message: 'what needs fixing' };
+    const REQUIRED = { name: 'your name', phone: 'a phone number', town: 'your town' };
+    let cur = 0;
 
     if (!live) {
-      // No endpoint yet: the form becomes a pre-filled text to Edward. Photos get attached in the texting app.
+      // No endpoint yet: the request becomes a pre-filled text to Edward. Photos get attached in the texting app.
       const photo = $('.f-photo', form);
       if (photo) photo.hidden = true;
+      const note = $('#q-photo-note');
+      if (note) note.hidden = false;
       btn.textContent = 'Send my request by text';
     }
 
-    const validate = () => {
+    const kinds = () => $$('input[name="kind"]:checked', form).map(i => i.value);
+    const field = n => form.elements[n];
+
+    const show = (i, focus = true) => {
+      cur = i;
+      steps.forEach((s, k) => s.classList.toggle('active', k === i));
+      bar.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
+      if (countEl) countEl.textContent = `Step ${i + 1} of ${steps.length}: ${$('legend', steps[i]).textContent}`;
+      say('');
+      if (focus) {
+        const first = $('input:not([type=hidden]):not([type=radio]):not([type=checkbox]), textarea, select, input[type=checkbox], input[type=radio]:checked', steps[i]);
+        if (first) first.focus({ preventScroll: true });
+        const card = form.closest('.quote-card');
+        if (card && card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+        track('quote_step', { step: i + 1 });
+      }
+    };
+
+    // Step 1: a kind of job, a description or a honey-do list is enough.
+    const validJob = () => {
+      const txt = field('message');
+      const ok = kinds().length > 0 || txt.value.trim().length >= 3 || !!(($('#f-list') || {}).value);
+      txt.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+    const validContact = () => {
       const missing = [];
       let first = null;
       Object.keys(REQUIRED).forEach(n => {
-        const f = form.elements[n];
+        const f = field(n);
         const v = f.value.trim();
         const ok = n === 'phone' ? v.replace(/\D/g, '').length >= 10 : v.length > 0;
         f.setAttribute('aria-invalid', String(!ok));
@@ -578,16 +661,30 @@
       });
       return { first, missing };
     };
-    Object.keys(REQUIRED).forEach(n => form.elements[n].addEventListener('input', () => {
-      if (form.elements[n].getAttribute('aria-invalid') === 'true') validate();
+    field('message').addEventListener('input', () => { if (field('message').getAttribute('aria-invalid') === 'true') validJob(); });
+    Object.keys(REQUIRED).forEach(n => field(n).addEventListener('input', () => {
+      if (field(n).getAttribute('aria-invalid') === 'true') validContact();
     }));
 
+    const next = () => {
+      if (cur === 0 && !validJob()) {
+        say('Pick a kind of job, or tell me a little about it.', 'err');
+        field('message').focus();
+        return;
+      }
+      if (cur < steps.length - 1) show(cur + 1);
+    };
+    $$('[data-next]', form).forEach(b => b.addEventListener('click', next));
+    $$('[data-back]', form).forEach(b => b.addEventListener('click', () => { if (cur > 0) show(cur - 1); }));
+
     const fields = () => ({
-      name: form.elements.name.value.trim(),
-      phone: form.elements.phone.value.trim(),
-      town: form.elements.town.value.trim(),
-      message: form.elements.message.value.trim(),
-      time: form.elements.contact_time.value,
+      kinds: kinds(),
+      when: (form.querySelector('input[name="when"]:checked') || {}).value || '',
+      name: field('name').value.trim(),
+      phone: field('phone').value.trim(),
+      town: field('town').value.trim(),
+      message: field('message').value.trim(),
+      time: field('contact_time').value,
       list: ($('#f-list') || {}).value || ''
     });
 
@@ -595,22 +692,29 @@
       const first = d.name.split(' ')[0];
       const h = $('#f-done-h'), p = $('#f-done-p'), cta = $('#f-done-cta'), again = $('#f-again');
       cta.textContent = '';
-      const link = (href, text, cls) => {
+      const link = (href, text, cls, ic) => {
         const a = document.createElement('a');
         a.className = 'btn ' + cls;
         a.href = href;
-        a.textContent = text;
+        if (ic) a.appendChild(icon(ic));
+        a.append(text);
         cta.appendChild(a);
         return a;
       };
       if (mode === 'sms') {
-        const body = `Hi Edward! Quote request from your website.\nName: ${d.name}\nPhone: ${d.phone}\nTown: ${d.town}\nJob: ${d.message}${d.list ? '\nList: ' + d.list : ''}\nBest time: ${d.time}`;
+        const lines = ['Hi Edward! Quote request from your website.'];
+        if (d.kinds.length) lines.push('Job: ' + d.kinds.join(', '));
+        if (d.message) lines.push('Details: ' + d.message);
+        if (d.list) lines.push('List: ' + d.list);
+        if (d.when) lines.push('When: ' + d.when);
+        lines.push('Name: ' + d.name, 'Phone: ' + d.phone, 'Town: ' + d.town, 'Best time: ' + d.time);
+        const body = lines.join('\n');
         h.textContent = `Almost done, ${first}!`;
         p.textContent = 'Tap the button to send your request to Edward as a text. Your texting app opens with everything filled in. Add photos there before you hit send.';
-        link(smsHref(body), 'Send my request', 'btn-primary');
+        link(smsHref(body), 'Send my request', 'btn-primary', 'i-chat');
         const copy = document.createElement('button');
         copy.type = 'button';
-        copy.className = 'btn btn-outline';
+        copy.className = 'btn btn-secondary';
         copy.textContent = 'On a computer? Copy it';
         copy.addEventListener('click', async () => {
           try { await navigator.clipboard.writeText(body); toast(`Copied. Text it to ${CONFIG.phoneDisplay}.`); }
@@ -621,7 +725,7 @@
       } else {
         h.textContent = `Thanks, ${first}! Your request is in.`;
         p.textContent = `I'll get back to you at ${d.phone}${CONFIG.responseTime ? ' within ' + CONFIG.responseTime : ''} to talk through the job and give you a clear price.`;
-        link(smsHref('Hi Edward! I just sent a quote request on your website. Here are photos of the job:'), 'Text me photos to speed things up', 'btn-primary');
+        link(smsHref('Hi Edward! I just sent a quote request on your website. Here are photos of the job:'), 'Text me photos to speed things up', 'btn-primary', 'i-camera');
         again.textContent = 'Send another request';
       }
       form.hidden = true;
@@ -631,13 +735,15 @@
     $('#f-again').addEventListener('click', () => {
       done.hidden = true;
       form.hidden = false;
-      say('');
-      form.elements.name.focus();
+      show(0);
     });
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const { first, missing } = validate();
+      // Enter in an earlier step moves forward instead of sending.
+      if (cur < steps.length - 1) { next(); return; }
+      if (!validJob()) { show(0); say('Pick a kind of job, or tell me a little about it.', 'err'); return; }
+      const { first, missing } = validContact();
       if (first) {
         say(`Please add ${missing.join(', ')}.`, 'err');
         first.focus();
@@ -661,10 +767,12 @@
         track('form_error');
       } finally { btn.disabled = false; }
     });
+
+    show(0, false);
   }
 
   /* ---------- FAQ structured data, built from the visible FAQ ---------- */
-  const faqs = $$('.faq details').filter(d => !d.closest('[hidden]'));
+  const faqs = $$('.faq details').filter(d => !d.closest('[hidden]') && !d.hidden);
   if (faqs.length) {
     const s = document.createElement('script');
     s.type = 'application/ld+json';

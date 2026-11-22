@@ -6,7 +6,7 @@
 <title>Handyman in Charlotte, NC | Small Jobs Done Right | EdwardCanFixit</title>
 <meta name="description" content="Charlotte, NC handyman for small jobs: furniture assembly, TV mounting, drywall, painting, deck and fence repair. Free estimates, clear price first. Open 7 days.">
 <link rel="canonical" href="https://edward-handyman.vercel.app/">
-<meta name="theme-color" content="#0f1b2a">
+<meta name="theme-color" content="#0e7a5c">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EdwardCanFixit">
@@ -24,9 +24,9 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js'+(location.hash?' cv-off':'')</script>
 
 <script type="application/ld+json">
 {
@@ -62,12 +62,12 @@
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Furniture assembly", "url": "https://edward-handyman.vercel.app/furniture-assembly-charlotte" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "TV mounting", "url": "https://edward-handyman.vercel.app/tv-mounting-charlotte" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drywall repair and painting", "url": "https://edward-handyman.vercel.app/drywall-repair-painting-charlotte" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deck repair", "url": "https://edward-handyman.vercel.app/deck-repair-charlotte" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior repairs and painting" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Smart home and safety installs", "url": "https://edward-handyman.vercel.app/smart-home-installation-charlotte" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Carpentry and installation" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fence repair and outdoor upkeep" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Light fixture and ceiling fan swaps on existing wiring" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Smart home, safety and accessibility installs" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Seasonal and rental property care" } }
     ]
   }
@@ -82,8 +82,8 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="/" aria-label="EdwardCanFixit home">
-      <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h26a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8z"/><path d="M8 8 4 12l4 4"/><path d="M20 16v26a2 2 0 0 0 2 2 2 2 0 0 0 2-2V16"/></svg>
-      <span>EdwardCanFixit</span>
+      <span class="brand-mark" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-brand"/></svg></span>
+      <span aria-hidden="true">Edward<b>CanFixit</b></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#fix">What I fix</a>
@@ -93,237 +93,331 @@
       <a href="#area">Area</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm topbar-call" href="tel:+19803713112">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-      Call (980) 371-3112
-    </a>
+    <a class="top-call" href="tel:+19803713112"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-phone"/></svg>(980) 371-3112</a>
+    <a class="btn btn-primary btn-sm top-text" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>Text a photo</a>
   </div>
 </header>
 
 <main id="main">
 
 <!-- ===== HERO ===== -->
-<section class="hero dark blueprint" id="top" aria-labelledby="h1">
-  <div class="hero-pin">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">One call. One list. Done right.</p>
-        <h1 id="h1"><span class="mask"><span class="w" style="--i:0">Handyman</span></span> <span class="mask"><span class="w" style="--i:1">in</span></span> <span class="mask"><span class="w" style="--i:2">Charlotte,</span></span> <span class="mask"><span class="w" style="--i:3">NC:</span></span> <span class="mask accent-word"><span class="w" style="--i:4">small</span></span> <span class="mask accent-word"><span class="w" style="--i:5">jobs</span></span> <span class="mask accent-word"><span class="w" style="--i:6">done</span></span> <span class="mask accent-word"><span class="w" style="--i:7">right.</span></span></h1>
-        <p class="lede">I'm Edward. Furniture assembly, repairs, installs and the rest of your honey-do list: the small stuff bigger contractors won't touch. I show up on time, give you a clear price before work starts, and clean up after.</p>
+<section class="hero" id="top" aria-labelledby="h1">
+  <span class="deco hatch" aria-hidden="true"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">One call. One list. Done right.</p>
+      <h1 id="h1"><span class="mask"><span class="w" style="--i:0">Handyman</span></span> <span class="mask"><span class="w" style="--i:1">in</span></span> <span class="mask"><span class="w" style="--i:2">Charlotte,</span></span> <span class="mask"><span class="w" style="--i:3">NC:</span></span> <span class="hl"><span class="mask"><span class="w" style="--i:4">small</span></span> <span class="mask"><span class="w" style="--i:5">jobs</span></span> <span class="mask"><span class="w" style="--i:6">done</span></span> <span class="mask"><span class="w" style="--i:7">right.</span></span></span></h1>
+      <p class="lede">I'm Edward. Furniture assembly, repairs, installs and the rest of your honey-do list: the small stuff bigger contractors won't touch. I show up on time, give you a clear price before work starts, and clean up after.</p>
 
-        <div class="cta-row">
-          <a class="btn btn-primary btn-lg" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
-            Text a photo for a free quote
-          </a>
-          <a class="btn btn-outline btn-lg" href="tel:+19803713112">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            Call (980) 371-3112
-          </a>
-        </div>
-        <p class="desk-only small">On a computer? Text your photo to (980) 371-3112 from your phone.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>
+          Text a photo for a free quote
+        </a>
+        <a class="btn btn-secondary btn-lg" href="tel:+19803713112">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-phone"/></svg>
+          Call (980) 371-3112
+        </a>
+      </div>
+      <p class="desk-only small">On a computer? Text your photo to (980) 371-3112 from your phone.</p>
 
-        <ul class="checks" aria-label="At a glance">
-          <li>Free estimates</li>
-          <li>Clear price before work starts</li>
-          <li>Open 7 days, 8 AM–7 PM</li>
-          <!-- When real Google reviews exist, add a line like: <li>★★★★★ 5.0 on Google (12 reviews)</li> -->
-        </ul>
-        <p class="hero-alt"><a href="#list">Got a longer list? Build it here →</a></p>
+      <ul class="trust" aria-label="At a glance">
+        <li><span class="tk" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-check"/></svg></span>Free estimates</li>
+        <li><span class="tk" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-check"/></svg></span>Clear price before work starts</li>
+        <li><span class="tk" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-check"/></svg></span>Open 7 days, 8 AM–7 PM</li>
+        <!-- When real Google reviews exist, add a line like: <li>5.0 on Google (12 reviews)</li>. Never before. -->
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <svg class="deco deco-blob" viewBox="0 0 600 560" aria-hidden="true" focusable="false"><defs><linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22a882"/><stop offset="1" stop-color="#0a5e47"/></linearGradient></defs><path fill="url(#g-green)" d="M418 26c88 26 166 98 176 192 10 98-54 160-110 224-57 66-126 118-214 108C182 540 84 474 44 386 4 298 26 190 90 124 156 54 240 8 322 6c34-1 66 10 96 20z"/></svg>
+      <svg class="deco blob-mint" viewBox="0 0 400 360" aria-hidden="true" focusable="false"><path fill="#bfe9d8" d="M226 14c72 10 150 58 164 128 14 72-38 132-104 170-66 38-150 54-210 16S-8 210 10 140C30 66 110 2 226 14z"/></svg>
+      <span class="deco ring" aria-hidden="true"></span>
+      <span class="deco dots" aria-hidden="true"></span>
+
+      <div class="ha ha-main" data-depth="0.035">
+        <!-- STOCK: replace with real photo -->
+        <picture>
+          <source type="image/avif" srcset="assets/img/drill-hands-480.avif 480w, assets/img/drill-hands-680.avif 680w, assets/img/drill-hands-880.avif 880w" sizes="(min-width: 980px) 350px, 72vw">
+          <source type="image/webp" srcset="assets/img/drill-hands-480.webp 480w, assets/img/drill-hands-680.webp 680w, assets/img/drill-hands-880.webp 880w" sizes="(min-width: 980px) 350px, 72vw">
+          <img src="assets/img/drill-hands-480.webp" width="480" height="600" alt="Hands driving a screw into a wooden panel with a cordless drill" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="ha ha-tv" data-depth="-0.05">
+        <!-- STOCK: replace with real photo -->
+        <picture>
+          <source type="image/avif" srcset="assets/img/tv-living-480.avif 480w, assets/img/tv-living-720.avif 720w, assets/img/tv-living-960.avif 960w" sizes="(min-width: 980px) 270px, 50vw">
+          <source type="image/webp" srcset="assets/img/tv-living-480.webp 480w, assets/img/tv-living-720.webp 720w, assets/img/tv-living-960.webp 960w" sizes="(min-width: 980px) 270px, 50vw">
+          <img src="assets/img/tv-living-480.webp" width="480" height="320" alt="A flat-screen TV mounted on a living room wall above a sofa" decoding="async">
+        </picture>
+      </div>
+      <div class="ha ha-chest" data-depth="0.07">
+        <!-- STOCK: replace with real photo -->
+        <picture>
+          <source type="image/avif" srcset="assets/img/chest-blue-320.avif 320w, assets/img/chest-blue-640.avif 640w" sizes="150px">
+          <source type="image/webp" srcset="assets/img/chest-blue-320.webp 320w, assets/img/chest-blue-640.webp 640w" sizes="150px">
+          <img src="assets/img/chest-blue-320.webp" width="320" height="400" alt="A wooden chest of drawers" decoding="async">
+        </picture>
       </div>
 
-      <div class="scene-wrap">
-        <svg class="scene" id="scene" viewBox="0 0 420 460" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Line drawing of a crooked picture frame that straightens, a screw that tightens and a wall crack that heals as you scroll.">
-          <rect class="wall" x="6" y="6" width="408" height="448" rx="18"/>
-          <g id="s-frame">
-            <path class="ln" d="M162 82 210 48 258 82"/>
-            <circle class="ln fill-o" cx="210" cy="48" r="5"/>
-            <rect class="ln-o" x="140" y="82" width="140" height="104" rx="3"/>
-            <rect class="ln" x="154" y="96" width="112" height="76" rx="2"/>
-            <path class="ln" d="M162 164 192 128 210 148 228 120 258 164"/>
-          </g>
-          <ellipse id="s-patch" class="patch" cx="112" cy="304" rx="48" ry="74"/>
-          <path id="s-crack" class="ln" stroke-width="4" d="M98 246l16 26-12 16 20 24-10 18 16 28 -4 18"/>
-          <path id="s-check" class="ln-o" stroke-width="6" d="M92 306l16 18 30-38"/>
-          <g id="s-screw">
-            <circle class="ln-o" cx="320" cy="262" r="20" stroke-width="4"/>
-            <path class="ln-o" d="M306 262h28" stroke-width="5"/>
-            <path class="ln" d="M320 232v8M320 284v8M290 262h8M342 262h8"/>
-          </g>
-          <g class="draw ln-o" stroke-width="4">
-            <path pathLength="1" d="M20 420H400"/>
-            <path pathLength="1" d="M190 410h28v20h-28z"/>
-            <path pathLength="1" d="M44 420v26h72v-26"/>
-            <path pathLength="1" d="M60 420v-26l4-8 4 8v26"/>
-            <path pathLength="1" d="M262 348h64v20h-64z"/>
-            <path pathLength="1" d="M262 348l-14 10 14 10"/>
-            <path pathLength="1" d="M294 368v52"/>
-          </g>
-        </svg>
-        <p class="scene-hint" aria-hidden="true">↓ Scroll: watch it get fixed</p>
+      <div class="fc fc-quote" aria-hidden="true" data-depth="-0.08">
+        <div class="fc-in"><span class="fc-ico"><svg class="i" focusable="false"><use href="assets/icons.svg#i-camera"/></svg></span><span><b>Text a photo</b><small>Get a clear price first</small></span></div>
+      </div>
+      <div class="fc fc-hours" aria-hidden="true" data-depth="0.05">
+        <div class="fc-in"><svg class="i" focusable="false"><use href="assets/icons.svg#i-clock"/></svg>Open 7 days · 8 AM–7 PM</div>
       </div>
     </div>
   </div>
+
+  <!-- Popular jobs: one tap to the right page or card -->
+  <nav class="cats wrap" aria-label="Popular jobs">
+    <ul>
+      <li class="cat"><a href="/furniture-assembly-charlotte"><span class="bl c1"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-furniture"/></svg></span>Furniture assembly</a></li>
+      <li class="cat"><a href="/tv-mounting-charlotte"><span class="bl c2"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-tv"/></svg></span>TV mounting</a></li>
+      <li class="cat"><a href="/drywall-repair-painting-charlotte"><span class="bl c3"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-roller"/></svg></span>Drywall &amp; painting</a></li>
+      <li class="cat"><a href="#fix-carpentry"><span class="bl c4"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shelf"/></svg></span>Shelves &amp; carpentry</a></li>
+      <li class="cat"><a href="/deck-repair-charlotte"><span class="bl c5"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-fence"/></svg></span>Decks &amp; fences</a></li>
+      <li class="cat"><a href="/smart-home-installation-charlotte"><span class="bl c2"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-smart"/></svg></span>Smart home</a></li>
+      <li class="cat"><a href="#fix-fixtures"><span class="bl c3"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-lamp"/></svg></span>Light fixtures</a></li>
+      <li class="cat"><a href="#fix-seasonal"><span class="bl c1"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-leaf"/></svg></span>Seasonal care</a></li>
+    </ul>
+  </nav>
 </section>
 
-<!-- Job keywords. Swap for a strip of real job photos once you have them. -->
-<div class="marquee" aria-hidden="true">
-  <div class="m-track">
-    <div class="m-group"><span>Furniture assembly</span><span>Dressers</span><span>Beds</span><span>TV mounting</span><span>Drywall</span><span>Painting</span><span>Doors</span><span>Shelves</span><span>Decks</span><span>Fences</span><span>Gutters</span><span>Light fixtures</span><span>Smart locks</span><span>Grab bars</span></div>
-    <div class="m-group"><span>Furniture assembly</span><span>Dressers</span><span>Beds</span><span>TV mounting</span><span>Drywall</span><span>Painting</span><span>Doors</span><span>Shelves</span><span>Decks</span><span>Fences</span><span>Gutters</span><span>Light fixtures</span><span>Smart locks</span><span>Grab bars</span></div>
+<!-- ===== PROMISE BAND ===== -->
+<section class="promises" aria-label="My promise">
+  <div class="wrap">
+    <ul>
+      <li><span class="pi" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-clock"/></svg></span><span><b>On time</b><small>Shows up when I say I will.</small></span></li>
+      <li><span class="pi" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-tag"/></svg></span><span><b>Clear price first</b><small>Before any work starts.</small></span></li>
+      <li><span class="pi" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-sparkle"/></svg></span><span><b>Cleaned up after</b><small>Your place, left tidy.</small></span></li>
+      <li><span class="pi" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-calendar"/></svg></span><span><b>Open 7 days</b><small>Monday to Sunday, 8 AM–7 PM.</small></span></li>
+    </ul>
   </div>
-</div>
+</section>
 
 <!-- ===== FURNITURE ASSEMBLY ===== -->
-<section class="sec dark blueprint" id="furniture" aria-labelledby="h-furn">
-  <div class="wrap">
-    <p class="eyebrow reveal">Furniture assembly</p>
-    <h2 id="h-furn" class="reveal">Flat-pack? Built right.</h2>
-    <p class="sec-lede reveal">I put together a lot of furniture. Dressers, beds and the rest of the boxes stacked in your hallway, built solid and set up where you want them.</p>
-    <div class="tiles" data-stagger>
-      <article class="tile">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="6" y="8" width="36" height="30" rx="2"/><path pathLength="1" d="M6 18h36M6 28h36"/><path pathLength="1" d="M21 13h6M21 23h6M21 33h6"/><path pathLength="1" d="M10 38v5M38 38v5"/></svg></div>
-        <h3>Dressers &amp; chests</h3>
-        <p>Drawers that slide, frames that don't wobble.</p>
-      </article>
-      <article class="tile">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6 40V12"/><path pathLength="1" d="M42 40V26"/><path pathLength="1" d="M6 26h36M6 33h36"/><rect pathLength="1" x="10" y="19" width="11" height="7" rx="3"/></svg></div>
-        <h3>Beds &amp; frames</h3>
-        <p>Solid, level and quiet. Ready to sleep on.</p>
-      </article>
-      <article class="tile">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="8" y="5" width="32" height="38" rx="2"/><path pathLength="1" d="M24 5v38"/><path pathLength="1" d="M20 22v4M28 22v4"/></svg></div>
-        <h3>Everything else</h3>
-        <p>Wardrobes, desks, tables, shelving units and more.</p>
-      </article>
+<section class="sec" id="furniture" aria-labelledby="h-furn">
+  <div class="wrap split">
+    <div class="photo-wrap reveal">
+      <span class="blob" aria-hidden="true"></span>
+      <div class="photo r45">
+        <!-- STOCK: replace with real photo -->
+        <picture>
+          <source type="image/avif" srcset="assets/img/flatpack-hardware-560.avif 560w, assets/img/flatpack-hardware-760.avif 760w, assets/img/flatpack-hardware-1040.avif 1040w" sizes="(min-width: 960px) 520px, 92vw">
+          <source type="image/webp" srcset="assets/img/flatpack-hardware-560.webp 560w, assets/img/flatpack-hardware-760.webp 760w, assets/img/flatpack-hardware-1040.webp 1040w" sizes="(min-width: 960px) 520px, 92vw">
+          <img src="assets/img/flatpack-hardware-560.webp" width="560" height="700" alt="Flat-pack furniture hardware and an Allen key laid out on the floor" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <span class="deco ring" aria-hidden="true"></span>
+      <span class="deco dots" aria-hidden="true"></span>
+      <p class="chip-float" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-box"/></svg>Dressers · Beds · Wardrobes · Desks</p>
     </div>
-    <p class="price-line reveal" data-show-if="price.furniture" hidden>Furniture assembly: <span data-fill="price.furniture"></span></p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I need furniture assembled. Here's a photo of the box (or the brand and model):">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
-        Text a photo of the box
-      </a>
-      <a class="text-link" href="/furniture-assembly-charlotte">More about furniture assembly →</a>
+    <div>
+      <p class="eyebrow reveal">Furniture assembly</p>
+      <h2 id="h-furn" class="reveal">Flat-pack? Built right.</h2>
+      <p class="sec-lede reveal">I put together a lot of furniture. Dressers, beds and the rest of the boxes stacked in your hallway, built solid and set up where you want them.</p>
+      <div class="tiles" data-stagger>
+        <article class="tile"><div class="ico c1" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-furniture"/></svg></div><div><h3>Dressers &amp; chests</h3><p>Drawers that slide, frames that don't wobble.</p></div></article>
+        <article class="tile"><div class="ico c2" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-bed"/></svg></div><div><h3>Beds &amp; frames</h3><p>Solid, level and quiet. Ready to sleep on.</p></div></article>
+        <article class="tile"><div class="ico c3" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-wardrobe"/></svg></div><div><h3>Everything else</h3><p>Wardrobes, desks, tables, shelving units and more.</p></div></article>
+      </div>
+      <p class="price-line reveal" data-show-if="price.furniture" hidden>Furniture assembly: <span data-fill="price.furniture"></span></p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I need furniture assembled. Here's a photo of the box (or the brand and model):">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>
+          Text a photo of the box
+        </a>
+        <a class="text-link" href="/furniture-assembly-charlotte">More about furniture assembly <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== WHAT I FIX ===== -->
-<section class="sec" id="fix" aria-labelledby="h-fix">
+<!-- ===== WHAT I FIX (photo cards) ===== -->
+<section class="sec bg-soft" id="fix" aria-labelledby="h-fix">
   <div class="wrap">
-    <p class="eyebrow reveal">What I fix</p>
-    <h2 id="h-fix" class="reveal">The small stuff. All of it.</h2>
-    <p class="sec-lede reveal">Six kinds of jobs, one reliable guy. Tap a card to see the jobs, or build your list in the next section.</p>
+    <div class="sec-head">
+      <p class="eyebrow reveal">What I fix</p>
+      <h2 id="h-fix" class="reveal">The small stuff. All of it.</h2>
+      <p class="sec-lede reveal">Six kinds of jobs, one reliable guy. Tap a card to see the jobs, or build your list in the next section.</p>
+    </div>
 
     <div class="cards" data-stagger>
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="6" y="7" width="30" height="13" rx="3"/><path pathLength="1" d="M36 13.5h6V27H24v5"/><rect pathLength="1" x="20" y="32" width="8" height="12" rx="2"/></svg></div>
-        <h3>Interior repairs &amp; painting</h3>
-        <p class="price-tag" data-show-if="price.interior" data-fill="price.interior" hidden></p>
-        <p class="benefit">Smooth walls, crisp lines, and doors that close right.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-1"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-1"><ul>
-          <li>Drywall patching and texture matching</li><li>Interior painting and staining</li><li>Wallpaper</li><li>Caulking</li><li>Tile and grout repair</li><li>Small backsplashes</li><li>Door adjustment and hanging</li><li>Lock changes</li><li>Trim and baseboards</li>
-        </ul></div>
+      <article class="card pcard" id="fix-carpentry" data-tab="Furniture &amp; installs" data-icon="i-furniture">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/shelves-hall-480.avif 480w, assets/img/shelves-hall-720.avif 720w, assets/img/shelves-hall-960.avif 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/shelves-hall-480.webp 480w, assets/img/shelves-hall-720.webp 720w, assets/img/shelves-hall-960.webp 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/shelves-hall-480.webp" width="480" height="320" alt="Floating wall shelves next to a round mirror in a bright hallway" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-level"/></svg></span>
+          <h3>Carpentry &amp; installation</h3>
+          <p class="price-tag" data-show-if="price.carpentry" data-fill="price.carpentry" hidden></p>
+          <p class="benefit">Shelves, trim and installs that look like they were always there.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-1"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-1"><div class="jobs-in"><ul>
+            <li>Dresser assembly</li><li>Bed assembly</li><li>Other furniture assembly</li><li>TV mounting</li><li>Shelves</li><li>Finish carpentry</li><li>Trim and molding</li><li>Window and door casing</li><li>Closet systems and garage storage</li><li>Hardware and installation of ready-made cabinets</li><li>Floating floors in small rooms</li><li>Curtain rods</li>
+          </ul></div></div>
+          <a class="card-link" href="/tv-mounting-charlotte">TV mounting in Charlotte <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="4" y="16" width="40" height="16" rx="3"/><rect pathLength="1" x="19" y="21" width="10" height="6" rx="3"/><path pathLength="1" d="M10 24h4M34 24h4M12 16v5M36 16v5"/></svg></div>
-        <h3>Carpentry &amp; installation</h3>
-        <p class="price-tag" data-show-if="price.carpentry" data-fill="price.carpentry" hidden></p>
-        <p class="benefit">Shelves, trim and installs that look like they were always there.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-2"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-2"><ul>
-          <li>Dresser assembly</li><li>Bed assembly</li><li>Other furniture assembly</li><li>TV mounting</li><li>Shelves</li><li>Finish carpentry</li><li>Trim and molding</li><li>Window and door casing</li><li>Closet systems and garage storage</li><li>Hardware and installation of ready-made cabinets</li><li>Floating floors in small rooms</li><li>Curtain rods</li>
-        </ul></div>
-        <a class="card-link" href="/tv-mounting-charlotte">TV mounting in Charlotte →</a>
+      <article class="card pcard" id="fix-interior" data-tab="Repairs &amp; paint">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/paint-roller-480.avif 480w, assets/img/paint-roller-720.avif 720w, assets/img/paint-roller-960.avif 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/paint-roller-480.webp 480w, assets/img/paint-roller-720.webp 720w, assets/img/paint-roller-960.webp 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/paint-roller-480.webp" width="480" height="320" alt="A paint roller rolling blue paint onto a white wall" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-roller"/></svg></span>
+          <h3>Interior repairs &amp; painting</h3>
+          <p class="price-tag" data-show-if="price.interior" data-fill="price.interior" hidden></p>
+          <p class="benefit">Smooth walls, crisp lines, and doors that close right.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-2"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-2"><div class="jobs-in"><ul>
+            <li>Drywall patching and texture matching</li><li>Interior painting and staining</li><li>Wallpaper</li><li>Caulking</li><li>Tile and grout repair</li><li>Small backsplashes</li><li>Door adjustment and hanging</li><li>Lock changes</li><li>Trim and baseboards</li>
+          </ul></div></div>
+          <a class="card-link" href="/drywall-repair-painting-charlotte">Drywall repair &amp; painting <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M14 4 10 44"/><path pathLength="1" d="M34 4l4 40"/><path pathLength="1" d="M13 14h22"/><path pathLength="1" d="M12 24h24"/><path pathLength="1" d="M11 34h26"/></svg></div>
-        <h3>Decks, fences &amp; outdoors</h3>
-        <p class="price-tag" data-show-if="price.outdoor" data-fill="price.outdoor" hidden></p>
-        <p class="benefit">Keep your deck, fence and yard safe, solid and good-looking.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-3"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-3"><ul>
-          <li>Deck board and railing repair</li><li>Cleaning and sealing decks and porches</li><li>Wood, vinyl, chain-link and aluminum fence repair</li><li>Manual gates</li><li>Pergola, trellis and gazebo repair</li><li>Awnings</li><li>Pressure washing</li><li>Gutter cleaning and repair</li><li>Exterior trim and rotted wood</li><li>Window screens</li><li>Leaf removal</li>
-        </ul></div>
-        <a class="card-link" href="/deck-repair-charlotte">Deck repair in Charlotte →</a>
+      <article class="card pcard" id="fix-outdoor" data-tab="Outdoors">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/deck-house-560.avif 560w, assets/img/deck-house-760.avif 760w, assets/img/deck-house-1040.avif 1040w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/deck-house-560.webp 560w, assets/img/deck-house-760.webp 760w, assets/img/deck-house-1040.webp 1040w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/deck-house-560.webp" width="560" height="373" alt="A backyard wooden deck with stairs and outdoor chairs next to a house" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-fence"/></svg></span>
+          <h3>Decks, fences &amp; outdoors</h3>
+          <p class="price-tag" data-show-if="price.outdoor" data-fill="price.outdoor" hidden></p>
+          <p class="benefit">Keep your deck, fence and yard safe, solid and good-looking.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-3"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-3"><div class="jobs-in"><ul>
+            <li>Deck board and railing repair</li><li>Cleaning and sealing decks and porches</li><li>Wood, vinyl, chain-link and aluminum fence repair</li><li>Manual gates</li><li>Pergola, trellis and gazebo repair</li><li>Awnings</li><li>Pressure washing</li><li>Gutter cleaning and repair</li><li>Exterior trim and rotted wood</li><li>Window screens</li><li>Leaf removal</li>
+          </ul></div></div>
+          <a class="card-link" href="/deck-repair-charlotte">Deck repair in Charlotte <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M24 3v10"/><path pathLength="1" d="M9 30a15 15 0 0 1 30 0z"/><path pathLength="1" d="M19 30v3a5 5 0 0 0 10 0v-3"/><path pathLength="1" d="M10 41l-3 3M38 41l3 3M24 42v4"/></svg></div>
-        <h3>Fixtures &amp; simple swaps</h3>
-        <p class="price-tag" data-show-if="price.fixtures" data-fill="price.fixtures" hidden></p>
-        <p class="benefit">I swap what's already wired. No new wiring, no plumbing.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-4"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-4"><ul>
-          <li>Light fixtures</li><li>Ceiling fans</li><li>Cover plates</li><li>Smoke detectors</li><li>Doorbells</li><li>Smart thermostats</li>
-        </ul><p class="note">Existing wiring only.</p></div>
+      <article class="card pcard" id="fix-smart" data-tab="Smart &amp; safety">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/smart-lock-560.avif 560w, assets/img/smart-lock-760.avif 760w, assets/img/smart-lock-1040.avif 1040w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/smart-lock-560.webp 560w, assets/img/smart-lock-760.webp 760w, assets/img/smart-lock-1040.webp 1040w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/smart-lock-560.webp" width="560" height="373" alt="A smart lock on a door, controlled from a phone" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-smart"/></svg></span>
+          <h3>Smart home, safety &amp; access</h3>
+          <p class="price-tag" data-show-if="price.smart" data-fill="price.smart" hidden></p>
+          <p class="benefit">Safer, smarter and easier to live in, at any age.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-4"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-4"><div class="jobs-in"><ul>
+            <li>Smart locks</li><li>Video doorbells</li><li>Cameras</li><li>Grab bars and handrails</li><li>Child-proofing</li><li>Garage-door adjustment (rollers, sensors, lubrication)</li><li>Hiding TV cables</li>
+          </ul></div></div>
+          <a class="card-link" href="/smart-home-installation-charlotte">Smart home and safety installs <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12h26a4 4 0 0 1 4 4v8H9a4 4 0 0 1-4-4z"/><path pathLength="1" d="M15 24l-3 18h10l3-18"/><path pathLength="1" d="M35 17h6M41 19h5"/></svg></div>
-        <h3>Smart home, safety &amp; access</h3>
-        <p class="price-tag" data-show-if="price.smart" data-fill="price.smart" hidden></p>
-        <p class="benefit">Safer, smarter and easier to live in, at any age.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-5"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-5"><ul>
-          <li>Smart locks</li><li>Video doorbells</li><li>Cameras</li><li>Grab bars and handrails</li><li>Child-proofing</li><li>Garage-door adjustment (rollers, sensors, lubrication)</li><li>Hiding TV cables</li>
-        </ul></div>
+      <article class="card pcard" id="fix-fixtures" data-tab="Fixtures">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/pendant-teal-480.avif 480w, assets/img/pendant-teal-720.avif 720w, assets/img/pendant-teal-960.avif 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/pendant-teal-480.webp 480w, assets/img/pendant-teal-720.webp 720w, assets/img/pendant-teal-960.webp 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/pendant-teal-480.webp" width="480" height="320" alt="A white pendant light hanging in front of a teal wall" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-lamp"/></svg></span>
+          <h3>Fixtures &amp; simple swaps</h3>
+          <p class="price-tag" data-show-if="price.fixtures" data-fill="price.fixtures" hidden></p>
+          <p class="benefit">I swap what's already wired. No new wiring, no plumbing.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-5"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-5"><div class="jobs-in"><ul>
+            <li>Light fixtures</li><li>Ceiling fans</li><li>Cover plates</li><li>Smoke detectors</li><li>Doorbells</li><li>Smart thermostats</li>
+          </ul><p class="note">Existing wiring only.</p></div></div>
+        </div>
       </article>
 
-      <article class="card">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M8 8h26a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8z"/><path pathLength="1" d="M8 8 4 12l4 4"/><path pathLength="1" d="M20 16v26a2 2 0 0 0 2 2 2 2 0 0 0 2-2V16"/></svg></div>
-        <h3>Seasonal, storm &amp; property care</h3>
-        <p class="price-tag" data-show-if="price.seasonal" data-fill="price.seasonal" hidden></p>
-        <p class="benefit">Ready for the season, the storm, or the next tenant.</p>
-        <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-6"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
-        <div class="jobs" id="jobs-6"><ul>
-          <li>Weather stripping</li><li>Caulking and window/door seals</li><li>Storm prep</li><li>Small hauling and demolition</li><li>Holiday lights</li><li>Rental turnovers</li><li>Realtor punch lists</li><li>Vacation-home checks</li>
-        </ul></div>
+      <article class="card pcard" id="fix-seasonal" data-tab="Seasonal">
+        <div class="pc-media">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/porch-blue-480.avif 480w, assets/img/porch-blue-720.avif 720w, assets/img/porch-blue-960.avif 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <source type="image/webp" srcset="assets/img/porch-blue-480.webp 480w, assets/img/porch-blue-720.webp 720w, assets/img/porch-blue-960.webp 960w" sizes="(min-width: 1100px) 384px, (min-width: 720px) 45vw, 92vw">
+            <img src="assets/img/porch-blue-480.webp" width="480" height="320" alt="A front porch with a black door, a blue floor and white wicker chairs" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="pc-body">
+          <span class="pc-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-leaf"/></svg></span>
+          <h3>Seasonal, storm &amp; property care</h3>
+          <p class="price-tag" data-show-if="price.seasonal" data-fill="price.seasonal" hidden></p>
+          <p class="benefit">Ready for the season, the storm, or the next tenant.</p>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="jobs-6"><span class="t">See the jobs</span><span class="plus" aria-hidden="true">+</span></button>
+          <div class="jobs" id="jobs-6"><div class="jobs-in"><ul>
+            <li>Weather stripping</li><li>Caulking and window/door seals</li><li>Storm prep</li><li>Small hauling and demolition</li><li>Holiday lights</li><li>Rental turnovers</li><li>Realtor punch lists</li><li>Vacation-home checks</li>
+          </ul></div></div>
+        </div>
       </article>
     </div>
-    <p class="sec-cta reveal">Don't see your job? <a href="sms:+19803713112" data-sms="Hi Edward! Is this a job you do? Here's a photo:">Text me a photo and ask →</a></p>
+    <p class="sec-cta reveal">Don't see your job? <a href="sms:+19803713112" data-sms="Hi Edward! Is this a job you do? Here's a photo:">Text me a photo and ask <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a></p>
   </div>
 </section>
 
 <!-- ===== HONEY-DO LIST BUILDER ===== -->
-<section class="sec dark blueprint" id="list" aria-labelledby="h-list">
+<section class="sec bg-cream" id="list" aria-labelledby="h-list">
   <div class="wrap">
-    <p class="eyebrow reveal">Honey-do list builder</p>
-    <h2 id="h-list" class="reveal">Build your list. Send it in one text.</h2>
-    <p class="sec-lede reveal">Tap the jobs that have been bugging you, or type your own. Then text the whole list to Edward and get a clear price for all of it.</p>
+    <div class="sec-head">
+      <p class="eyebrow reveal">Honey-do list builder</p>
+      <h2 id="h-list" class="reveal">Build your list. Send it in one text.</h2>
+      <p class="sec-lede reveal">Tap the jobs that have been bugging you, or type your own. Then text the whole list to Edward and get a clear price for all of it.</p>
+    </div>
 
     <noscript><p class="note-box">The list builder needs JavaScript. You can still text your list to Edward at <a href="sms:+19803713112">(980) 371-3112</a>.</p></noscript>
 
-    <div class="builder">
-      <div class="builder-chips">
+    <div class="builder" id="builder">
+      <div class="b-main">
         <div class="list-status" aria-live="polite"><span id="b-count">Your list is empty</span> <a href="#list-pad">See my list ↓</a></div>
         <div class="b-search">
           <label for="b-q">Search, or type your own job</label>
           <div class="b-search-row">
+            <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"/></svg>
             <input id="b-q" type="text" placeholder="e.g. gutters, shelves, squeaky door" autocomplete="off" enterkeyhint="done">
-            <button type="button" class="btn btn-primary btn-sm" id="b-add">Add</button>
+            <button type="button" class="btn btn-primary btn-sm" id="b-add"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-plus"/></svg>Add</button>
           </div>
           <p class="b-hint" id="b-hint" aria-live="polite"></p>
         </div>
+        <div class="b-tabs" id="b-tabs" role="tablist" aria-label="Kinds of jobs"></div>
         <div id="chips" class="chips-root"></div>
       </div>
 
       <aside class="pad-col" id="list-pad" aria-labelledby="pad-h">
         <div class="pad">
-          <h3 id="pad-h">My honey-do list</h3>
+          <h3 id="pad-h"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-list"/></svg>My honey-do list</h3>
           <div class="pad-fields">
-            <label>Your name <span class="opt">(optional)</span><input id="b-name" type="text" autocomplete="name"></label>
-            <label>Town <span class="opt">(optional)</span><input id="b-town" type="text" autocomplete="address-level2"></label>
+            <label><span>Your name <span class="opt">(optional)</span></span><input id="b-name" type="text" autocomplete="name"></label>
+            <label><span>Town <span class="opt">(optional)</span></span><input id="b-town" type="text" autocomplete="address-level2"></label>
           </div>
           <p class="pad-empty" id="pad-empty">Nothing yet. Tap a job to add it.</p>
           <ol class="pad-list" id="pad-list" aria-label="Jobs on your list"></ol>
           <div class="pad-actions">
-            <a class="btn btn-primary" id="b-sms" href="sms:+19803713112" aria-disabled="true">Text my list to Edward</a>
+            <a class="btn btn-primary" id="b-sms" href="sms:+19803713112" aria-disabled="true"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chat"/></svg>Text my list to Edward</a>
             <p class="pad-hint">Your texting app opens with the list filled in. Add photos before you hit send.</p>
-            <a class="btn btn-ink" id="b-mail" href="#contact" aria-disabled="true" data-show-if="email" hidden>Email my list</a>
+            <a class="btn btn-secondary" id="b-mail" href="#contact" aria-disabled="true" data-show-if="email" hidden>Email my list</a>
             <div class="pad-links">
               <button class="link-btn" type="button" id="b-copy">Copy list</button>
               <button class="link-btn" type="button" id="b-clear">Clear list</button>
@@ -336,51 +430,73 @@
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
-<section class="sec sec-alt" id="how" aria-labelledby="h-how">
+<section class="sec" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <p class="eyebrow reveal">How it works</p>
-    <h2 id="h-how" class="reveal">Three steps. No runaround.</h2>
-    <ol class="steps" data-stagger>
-      <li><span class="num" aria-hidden="true">1</span><h3>Text a photo or call</h3><p>Tell me what's on your list. A photo helps me understand the job, but it's not required.</p></li>
-      <li><span class="num" aria-hidden="true">2</span><h3>Clear price before work starts</h3><p>You'll know the price before I pick up a tool. If the job turns out bigger, I'll tell you before doing anything extra.</p></li>
-      <li><span class="num" aria-hidden="true">3</span><h3>Done and cleaned up</h3><p>I work through the list, clean up after myself, and make sure you're happy before I leave.</p></li>
-    </ol>
-    <p class="price-line reveal" data-show-if="price.note" data-fill="price.note" hidden></p>
-    <div class="sec-actions reveal">
-      <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
-        Text a photo to get started
-      </a>
+    <div class="how-panel">
+      <svg class="deco deco-blob" viewBox="0 0 600 560" aria-hidden="true" focusable="false"><path fill="#cde9f8" d="M418 26c88 26 166 98 176 192 10 98-54 160-110 224-57 66-126 118-214 108C182 540 84 474 44 386 4 298 26 190 90 124 156 54 240 8 322 6c34-1 66 10 96 20z"/></svg>
+      <div class="how-card reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="h-how">Three steps. No runaround.</h2>
+        <ol class="steps">
+          <li><span class="num" aria-hidden="true">1</span><div><h3>Text a photo or call</h3><p>Tell me what's on your list. A photo helps me understand the job, but it's not required.</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><h3>Clear price before work starts</h3><p>You'll know the price before I pick up a tool. If the job turns out bigger, I'll tell you before doing anything extra.</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><h3>Done and cleaned up</h3><p>I work through the list, clean up after myself, and make sure you're happy before I leave.</p></div></li>
+        </ol>
+        <p class="price-line" data-show-if="price.note" data-fill="price.note" hidden></p>
+        <div class="sec-actions">
+          <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
+            <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>
+            Text a photo to get started
+          </a>
+        </div>
+      </div>
+      <div class="how-photo reveal">
+        <div class="photo r45">
+          <!-- STOCK: replace with real photo -->
+          <picture>
+            <source type="image/avif" srcset="assets/img/phone-photo-560.avif 560w, assets/img/phone-photo-760.avif 760w, assets/img/phone-photo-1040.avif 1040w" sizes="(min-width: 960px) 420px, 88vw">
+            <source type="image/webp" srcset="assets/img/phone-photo-560.webp 560w, assets/img/phone-photo-760.webp 760w, assets/img/phone-photo-1040.webp 1040w" sizes="(min-width: 960px) 420px, 88vw">
+            <img src="assets/img/phone-photo-560.webp" width="560" height="700" alt="Two hands holding a phone and taking a photo of a room" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <p class="bubble" aria-hidden="true"><small>Your text</small>Hi Edward! Can you fix this? Here's a photo.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Promise band -->
-<div class="promise-band">
-  <ul class="wrap" aria-label="My promise">
-    <li>On time</li>
-    <li>Clear price first</li>
-    <li>Cleaned up after</li>
-    <li>Open 7 days</li>
-  </ul>
-</div>
-
 <!-- ===== WHY EDWARD ===== -->
-<section class="sec dark blueprint" id="why" aria-labelledby="h-why">
+<section class="sec bg-soft" id="why" aria-labelledby="h-why">
   <div class="wrap why-grid">
-    <!-- SHOW WHEN READY: add a real photo of Edward (assets/edward.webp), update src/alt and remove "hidden". -->
+    <!-- SHOW WHEN READY: a real photo of Edward. Put it in assets/real-photos/, make AVIF/WebP versions,
+         update src/alt, remove "hidden" here and delete the business card below if you like. -->
     <figure class="portrait reveal" hidden>
       <img src="assets/edward-placeholder.svg" width="480" height="560" loading="lazy" alt="Edward of EdwardCanFixit">
     </figure>
+    <div class="bcard-wrap reveal">
+      <div class="bcard">
+        <div class="bcard-top">
+          <span class="brand-mark" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-brand"/></svg></span>
+          <p class="bcard-name">Edward<small>EdwardCanFixit · Handyman</small></p>
+        </div>
+        <div>
+          <a class="bcard-tel" href="tel:+19803713112">(980) 371-3112</a>
+          <p class="bcard-meta">
+            <span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pin"/></svg>Charlotte, NC</span>
+            <span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clock"/></svg>Open 7 days, 8 AM–7 PM</span>
+          </p>
+        </div>
+      </div>
+    </div>
     <div>
       <p class="eyebrow reveal">Why Edward</p>
       <h2 id="h-why" class="reveal">One guy. Your list. Done right.</h2>
       <p class="sec-lede reveal">EdwardCanFixit is just me. When you call, you talk to the guy who shows up and does the work.</p>
       <ul class="why-list" data-stagger>
-        <li><h3>One call. One list.</h3><p>Send me the whole list. I work through it, so you don't have to juggle five different people.</p></li>
-        <li><h3>Shows up on time</h3><p>When I say I'll be there, I'll be there.</p></li>
-        <li><h3>Clear price first</h3><p>You'll know what it costs before work starts.</p></li>
-        <li><h3>Cleans up after</h3><p>I leave your place the way I'd want mine left.</p></li>
+        <li><span class="ico c1" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-list"/></svg></span><div><h3>One call. One list.</h3><p>Send me the whole list. I work through it, so you don't have to juggle five different people.</p></div></li>
+        <li><span class="ico c2" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-clock"/></svg></span><div><h3>Shows up on time</h3><p>When I say I'll be there, I'll be there.</p></div></li>
+        <li><span class="ico c3" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-tag"/></svg></span><div><h3>Clear price first</h3><p>You'll know what it costs before work starts.</p></div></li>
+        <li><span class="ico c4" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-sparkle"/></svg></span><div><h3>Cleans up after</h3><p>I leave your place the way I'd want mine left.</p></div></li>
       </ul>
       <!-- SHOW WHEN READY: real numbers only. Replace the tokens and remove "hidden". Delete a line you can't back up. -->
       <ul class="facts reveal" aria-label="Facts" hidden>
@@ -390,14 +506,14 @@
       <p class="trust-line reveal" data-show-if="license" data-fill="license" hidden></p>
       <p class="trust-line reveal" data-show-if="guarantee" data-fill="guarantee" hidden></p>
       <div class="sec-actions reveal">
-        <button class="btn btn-outline" type="button" data-action="vcard">Save my number for next time</button>
+        <button class="btn btn-secondary" type="button" data-action="vcard"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-card"/></svg>Save my number for next time</button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===== SERVICE AREA ===== -->
-<section class="sec" id="area" aria-labelledby="h-area">
+<section class="sec bg-mint" id="area" aria-labelledby="h-area">
   <div class="wrap area-grid">
     <div>
       <p class="eyebrow reveal">Service area</p>
@@ -413,7 +529,7 @@
         <li>Fort Mill, SC</li>
         <li>Rock Hill, SC</li>
       </ul>
-      <p class="sec-cta left reveal">Don't see your town? <a href="sms:+19803713112" data-sms="Hi Edward! Do you work in my town? I'm in:">Text me and ask →</a></p>
+      <p class="sec-cta left reveal">Don't see your town? <a href="sms:+19803713112" data-sms="Hi Edward! Do you work in my town? I'm in:">Text me and ask <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a></p>
     </div>
     <figure class="map reveal">
       <svg id="map" viewBox="0 0 940 600" role="img" aria-label="Stylized map of North and South Carolina. Charlotte is the home base, with Matthews, Huntersville, Concord, Gastonia, Fort Mill and Rock Hill nearby."></svg>
@@ -423,31 +539,35 @@
 </section>
 
 <!-- ===== JOBS I DON'T TAKE ===== -->
-<section class="sec sec-alt" id="not" aria-labelledby="h-not">
+<section class="sec" id="not" aria-labelledby="h-not">
   <div class="wrap">
     <div class="not-card reveal">
-      <p class="eyebrow">Straight talk</p>
-      <h2 id="h-not">Jobs I don't take</h2>
+      <div class="not-head">
+        <span class="not-badge" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>
+        <div><p class="eyebrow">Straight talk</p><h2 id="h-not">Jobs I don't take</h2></div>
+      </div>
       <p>I'd rather tell you up front than do it wrong. These are outside what I do:</p>
       <ul class="not-list">
-        <li>Plumbing: faucets, pipes, drains, toilets, water heaters, dishwasher or washer hookups</li>
-        <li>New electrical wiring, panels, circuits or generators</li>
-        <li>Roofing</li>
-        <li>HVAC and ducts</li>
-        <li>Foundations and concrete</li>
-        <li>Large remodels: kitchen, bath, basement, attic, garage, additions</li>
-        <li>Cleaning services</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>Plumbing: faucets, pipes, drains, toilets, water heaters, dishwasher or washer hookups</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>New electrical wiring, panels, circuits or generators</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>Roofing</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>HVAC and ducts</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>Foundations and concrete</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>Large remodels: kitchen, bath, basement, attic, garage, additions</li>
+        <li><span class="x" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-x"/></svg></span>Cleaning services</li>
       </ul>
-      <p class="not-line">Need one of those? I'll point you to someone I trust.</p>
+      <p class="not-line"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"/></svg>Need one of those? I'll point you to someone I trust.</p>
     </div>
   </div>
 </section>
 
 <!-- ===== FAQ ===== -->
-<section class="sec" id="faq" aria-labelledby="h-faq">
+<section class="sec bg-soft" id="faq" aria-labelledby="h-faq">
   <div class="wrap narrow">
-    <p class="eyebrow reveal">FAQ</p>
-    <h2 id="h-faq" class="reveal">Good questions</h2>
+    <div class="sec-head center">
+      <p class="eyebrow reveal">FAQ</p>
+      <h2 id="h-faq" class="reveal">Good questions</h2>
+    </div>
     <div class="faq" data-stagger>
       <details><summary>How much will it cost?</summary><p>It depends on the job, so you get a clear price before any work starts. Text me a photo or call, and I'll quote it up front. No surprises.<span data-show-if="price.note" hidden> <span data-fill="price.note"></span></span></p></details>
       <details><summary>Can I get a quote from photos?</summary><p>Yes, and it's the fastest way to start. Text me photos and a short description. If I need to see it in person before I can give you a clear price, I'll tell you.</p></details>
@@ -463,19 +583,22 @@
       <details data-show-if="license" hidden><summary>Are you licensed and insured?</summary><p data-fill="license"></p></details>
       <details><summary>What jobs don't you do?</summary><p>Plumbing, new electrical wiring or panels, roofing, HVAC, foundations and concrete, large remodels, and cleaning services. I'll point you to someone I trust.</p></details>
     </div>
-    <p class="sec-cta reveal">Still have a question? <a href="sms:+19803713112" data-sms="Hi Edward! I have a question:">Text me →</a></p>
+    <p class="sec-cta reveal">Still have a question? <a href="sms:+19803713112" data-sms="Hi Edward! I have a question:">Text me <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></a></p>
   </div>
 </section>
 
 <!-- ===== RECENT WORK (hidden until real photos exist) =====
      SHOW WHEN READY: put real before/after photos in the #ba-tpl template below
      (replace the .ph divs with <img class="ba-before" ...> and <img class="ba-after" ...>),
-     set the job titles in main.js (WORK), then remove "hidden" from this section. -->
-<section class="sec dark blueprint" id="work" aria-labelledby="h-work" hidden>
+     set the job titles in main.js (WORK), then remove "hidden" from this section.
+     Never use stock photos here. -->
+<section class="sec" id="work" aria-labelledby="h-work" hidden>
   <div class="wrap">
-    <p class="eyebrow reveal">Recent work</p>
-    <h2 id="h-work" class="reveal">Before and after</h2>
-    <p class="sec-lede reveal">Drag the handle, or focus a slider and use the arrow keys.</p>
+    <div class="sec-head">
+      <p class="eyebrow reveal">Recent work</p>
+      <h2 id="h-work" class="reveal">Before and after</h2>
+      <p class="sec-lede reveal">Drag the handle, or focus a slider and use the arrow keys.</p>
+    </div>
     <div class="ba-row" id="ba-row" data-stagger></div>
   </div>
 </section>
@@ -495,10 +618,12 @@
 <!-- ===== REVIEWS (hidden until real reviews exist) =====
      SHOW WHEN READY: paste real reviews (with the customer's OK), remove the cards you don't need,
      then remove "hidden". Never invent a review. -->
-<section class="sec" id="reviews" aria-labelledby="h-rev" hidden>
+<section class="sec bg-soft" id="reviews" aria-labelledby="h-rev" hidden>
   <div class="wrap">
-    <p class="eyebrow reveal">Reviews</p>
-    <h2 id="h-rev" class="reveal">What neighbors say</h2>
+    <div class="sec-head">
+      <p class="eyebrow reveal">Reviews</p>
+      <h2 id="h-rev" class="reveal">What neighbors say</h2>
+    </div>
     <div class="reviews" data-stagger>
       <figure class="review"><blockquote>[[REVIEW_TEXT_1]]</blockquote><figcaption>[[REVIEWER_NAME_1]], [[TOWN_1]]</figcaption></figure>
       <figure class="review"><blockquote>[[REVIEW_TEXT_2]]</blockquote><figcaption>[[REVIEWER_NAME_2]], [[TOWN_2]]</figcaption></figure>
@@ -507,56 +632,99 @@
   </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
-<section class="sec dark blueprint" id="contact" aria-labelledby="h-contact">
+<!-- ===== CONTACT + 3-STEP QUOTE ===== -->
+<section class="sec dark contact" id="contact" aria-labelledby="h-contact">
   <div class="wrap contact-grid">
     <div>
       <p class="eyebrow reveal">Free quote</p>
       <h2 id="h-contact" class="reveal">Get your free quote.</h2>
       <p class="sec-lede reveal">The fastest way: text me a photo of the job. Prefer to write it out? Use the form. Either way, you'll know the price before any work starts.</p>
       <div class="cta-row reveal">
-        <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
+        <a class="btn btn-primary btn-lg" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>
           Text a photo
         </a>
-        <a class="btn btn-outline" href="tel:+19803713112">Call (980) 371-3112</a>
+        <a class="btn btn-ghost btn-lg" href="tel:+19803713112">
+          <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-phone"/></svg>
+          Call (980) 371-3112
+        </a>
       </div>
       <ul class="contact-facts reveal">
-        <li>Open Monday to Sunday, 8 AM–7 PM</li>
-        <li>Based in Charlotte, NC</li>
-        <li data-show-if="email" hidden><a data-email-link href="#contact"></a></li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clock"/></svg>Open Monday to Sunday, 8 AM–7 PM</li>
+        <li><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pin"/></svg>Based in Charlotte, NC</li>
+        <li data-show-if="email" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chat"/></svg><a data-email-link href="#contact"></a></li>
       </ul>
       <p class="reveal"><button class="link-btn" type="button" data-action="vcard">Save my number to your phone</button></p>
     </div>
 
-    <div class="form-wrap reveal">
+    <div class="quote-card reveal">
       <!-- FORM: paste your form endpoint (e.g. https://formspree.io/f/xxxx) into action="".
            While it's empty, the form opens a pre-filled text message to Edward instead. -->
       <form class="form" id="estimate" action="" method="post" enctype="multipart/form-data" novalidate>
         <h3 class="form-title">Request a free quote</h3>
+        <ol class="q-progress" aria-hidden="true"><li class="on">The job</li><li>Details</li><li>Your info</li></ol>
+        <p class="q-count vh" id="q-count" aria-live="polite"></p>
         <noscript><p class="note-box">This form needs JavaScript. Please text or call <a href="tel:+19803713112">(980) 371-3112</a>.</p></noscript>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="honey_do_list" id="f-list">
         <input type="hidden" name="_subject" value="New quote request from the website">
-        <div class="f-row">
-          <label>Name<input name="name" type="text" required autocomplete="name"></label>
-          <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        </div>
-        <label>Town<input name="town" type="text" required autocomplete="address-level2"></label>
-        <label>What needs fixing?<textarea name="message" rows="4" required placeholder="e.g. Assemble a dresser and a bed frame, patch a hole in the hallway"></textarea></label>
-        <p class="f-list-note" id="f-list-note" hidden></p>
-        <label class="f-photo">Photo <span class="opt">(optional)</span><input name="photo" type="file" accept="image/*"></label>
-        <label>Best time to reach you
-          <select name="contact_time">
-            <option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
-          </select>
-        </label>
-        <p class="f-expect">I'll get back to you to talk through the job and give you a clear price before any work starts.<span data-show-if="responseTime" hidden> I reply within <span data-fill="responseTime"></span>.</span></p>
-        <button class="btn btn-primary btn-lg" type="submit" id="f-submit">Send my request</button>
-        <p class="form-msg" id="f-msg" role="status" aria-live="polite"></p>
-        <p class="f-privacy">I only use your details to get back to you about your job. I never sell or share them.</p>
+
+        <fieldset class="q-step active" data-step="1">
+          <legend>What needs fixing?</legend>
+          <div class="q-body">
+            <div class="q-cats" role="group" aria-label="Kind of job (pick any)">
+              <label class="q-cat"><input type="checkbox" name="kind" value="Furniture assembly"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-furniture"/></svg>Furniture</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="TV mounting"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-tv"/></svg>TV mounting</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Repairs and painting"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-roller"/></svg>Repairs &amp; paint</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Shelves and carpentry"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shelf"/></svg>Shelves &amp; carpentry</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Deck, fence or outdoor work"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-fence"/></svg>Decks &amp; fences</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Light fixture swap"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-lamp"/></svg>Fixtures</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Smart home or safety install"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-smart"/></svg>Smart home</span></label>
+              <label class="q-cat"><input type="checkbox" name="kind" value="Seasonal or property care"><span><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-leaf"/></svg>Seasonal</span></label>
+            </div>
+            <label>Tell me about the job<textarea name="message" rows="4" placeholder="e.g. Assemble a dresser and a bed frame, patch a hole in the hallway"></textarea></label>
+            <p class="f-list-note" id="f-list-note" hidden></p>
+          </div>
+          <div class="q-nav"><button type="button" class="btn btn-primary" data-next>Next: details <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></button></div>
+        </fieldset>
+
+        <fieldset class="q-step" data-step="2">
+          <legend>A few details</legend>
+          <div class="q-body">
+            <fieldset class="q-when">
+              <legend>When would you like it done?</legend>
+              <label class="q-pill"><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label>
+              <label class="q-pill"><input type="radio" name="when" value="In the next few weeks"><span>In the next few weeks</span></label>
+              <label class="q-pill"><input type="radio" name="when" value="I'm flexible" checked><span>I'm flexible</span></label>
+            </fieldset>
+            <label class="f-photo"><span>Photo <span class="opt">(optional)</span></span><input name="photo" type="file" accept="image/*"></label>
+            <p class="q-note" id="q-photo-note" hidden>Got photos? You'll add them in your texting app in the last step.</p>
+            <label>Best time to reach you
+              <select name="contact_time">
+                <option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
+              </select>
+            </label>
+          </div>
+          <div class="q-nav"><button type="button" class="link-btn" data-back>Back</button><button type="button" class="btn btn-primary" data-next>Next: your info <svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow"/></svg></button></div>
+        </fieldset>
+
+        <fieldset class="q-step" data-step="3">
+          <legend>Where should Edward reply?</legend>
+          <div class="q-body">
+            <div class="f-row">
+              <label>Name<input name="name" type="text" required autocomplete="name"></label>
+              <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+            </div>
+            <label>Town<input name="town" type="text" required autocomplete="address-level2"></label>
+            <p class="f-expect">I'll get back to you to talk through the job and give you a clear price before any work starts.<span data-show-if="responseTime" hidden> I reply within <span data-fill="responseTime"></span>.</span></p>
+          </div>
+          <div class="q-nav"><button type="button" class="link-btn" data-back>Back</button><button class="btn btn-primary btn-lg" type="submit" id="f-submit">Send my request</button></div>
+          <p class="form-msg" id="f-msg" role="status" aria-live="polite"></p>
+          <p class="f-privacy">I only use your details to get back to you about your job. I never sell or share them.</p>
+        </fieldset>
       </form>
       <div class="form-done" id="f-done" tabindex="-1" hidden>
+        <span class="done-ico" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-check"/></svg></span>
         <h3 id="f-done-h"></h3>
         <p id="f-done-p"></p>
         <div class="cta-row" id="f-done-cta"></div>
@@ -569,10 +737,10 @@
 </main>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer dark">
+<footer class="footer">
   <div class="wrap foot-grid">
     <div>
-      <p class="foot-brand">EdwardCanFixit</p>
+      <a class="brand" href="/" aria-label="EdwardCanFixit home"><span class="brand-mark" aria-hidden="true"><svg class="i" focusable="false"><use href="assets/icons.svg#i-brand"/></svg></span><span aria-hidden="true">Edward<b>CanFixit</b></span></a>
       <p>Handyman in Charlotte, NC, serving North and South Carolina.</p>
       <p>Open Monday to Sunday, 8 AM–7 PM</p>
     </div>
@@ -581,7 +749,9 @@
       <ul class="foot-links">
         <li><a href="/furniture-assembly-charlotte">Furniture assembly in Charlotte</a></li>
         <li><a href="/tv-mounting-charlotte">TV mounting in Charlotte</a></li>
+        <li><a href="/drywall-repair-painting-charlotte">Drywall repair &amp; painting</a></li>
         <li><a href="/deck-repair-charlotte">Deck repair in Charlotte</a></li>
+        <li><a href="/smart-home-installation-charlotte">Smart home &amp; safety installs</a></li>
         <li><a href="/#fix">Everything I fix</a></li>
       </ul>
     </nav>
@@ -597,19 +767,15 @@
   </div>
   <div class="wrap">
     <p class="disclaimer">Scope of work follows North and South Carolina licensing rules. © <span id="yr">2026</span> EdwardCanFixit.</p>
+    <!-- Delete this line once every stock photo has been replaced with a real one (see assets/credits.md). -->
+    <p class="disclaimer">Photos on this site are licensed stock images used for illustration, not photos of Edward's own jobs.</p>
   </div>
 </footer>
 
 <!-- ===== MOBILE CTA BAR (always visible on phones) ===== -->
 <nav class="mbar" aria-label="Quick contact">
-  <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
-    Text a photo
-  </a>
-  <a class="btn btn-light" href="tel:+19803713112">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-    Call
-  </a>
+  <a class="btn btn-primary" href="sms:+19803713112" data-sms="Hi Edward! I'd like a free quote. Here's a photo of the job:"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-camera"/></svg>Text a photo</a>
+  <a class="btn btn-secondary" href="tel:+19803713112"><svg class="i" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-phone"/></svg>Call</a>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -1,18 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<!-- Source for og-image.png (1200x630). Re-export after editing. -->
+<!-- Source for og-image.png (1200x630). Re-export after editing (see README). -->
 <style>
+@font-face{font-family:"In";font-weight:100 900;src:url(fonts/inter-latin.woff2) format("woff2")}
 @font-face{font-family:"BC";font-weight:800;src:url(fonts/barlow-condensed-800.woff2) format("woff2")}
-@font-face{font-family:"In";font-weight:400 700;src:url(fonts/inter-latin.woff2) format("woff2")}
-.d{font-family:"BC","Arial Narrow",Impact,sans-serif;font-weight:800}
 .b{font-family:"In",Arial,sans-serif}
+.l{font-family:"BC","Arial Narrow",sans-serif;font-weight:800}
+.ic{fill:none;stroke:#0f1b2a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<rect width="1200" height="630" fill="#0f1b2a"/>
-<g stroke="#f5efe3" stroke-opacity=".05"><path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200M0 420h1200M0 490h1200M0 560h1200M70 0v630M140 0v630M210 0v630M280 0v630M350 0v630M420 0v630M490 0v630M560 0v630M630 0v630M700 0v630M770 0v630M840 0v630M910 0v630M980 0v630M1050 0v630M1120 0v630"/></g>
-<rect x="0" y="0" width="1200" height="14" fill="#ff6b1a"/>
-<text x="80" y="118" class="b" font-size="30" font-weight="700" fill="#ff6b1a" letter-spacing="5">EDWARDCANFIXIT</text>
-<text x="76" y="250" class="d" font-size="124" fill="#f5efe3">HANDYMAN IN</text>
-<text x="76" y="368" class="d" font-size="124" fill="#f5efe3">CHARLOTTE, NC</text>
-<text x="80" y="452" class="d" font-size="68" fill="#ff6b1a">SMALL JOBS DONE RIGHT.</text>
-<text x="80" y="540" class="b" font-size="34" font-weight="600" fill="#f5efe3">Text a photo for a free quote · (980) 371-3112</text>
-<g transform="translate(900 150) scale(4.6)" fill="none" stroke="#ff6b1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h26a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8z"/><path d="M8 8 4 12l4 4"/><path d="M20 16v26a2 2 0 0 0 2 2 2 2 0 0 0 2-2V16"/></g>
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14946f"/><stop offset="1" stop-color="#0a5e47"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<path fill="#1aa07b" opacity=".55" d="M1010 -40c120 30 220 120 230 240 12 124-70 204-140 286-72 84-160 150-272 136-116-14-232-96-282-208-50-112-22-250 60-334 84-90 192-148 296-150 38 0 74 14 108 30z"/>
+<circle cx="1060" cy="120" r="44" fill="none" stroke="#f9c339" stroke-width="12"/>
+<g fill="#ffffff" opacity=".9"><circle cx="980" cy="560" r="3.5"/><circle cx="1004" cy="560" r="3.5"/><circle cx="1028" cy="560" r="3.5"/><circle cx="1052" cy="560" r="3.5"/><circle cx="980" cy="580" r="3.5"/><circle cx="1004" cy="580" r="3.5"/><circle cx="1028" cy="580" r="3.5"/><circle cx="1052" cy="580" r="3.5"/></g>
+
+<rect x="80" y="70" width="64" height="64" rx="18" fill="#f9c339"/>
+<path transform="translate(87.5 78) scale(1.02)" fill="none" stroke="#0f1b2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M31 6.6a10.4 10.4 0 0 0-12.4 13.7L6.4 32.5a4.5 4.5 0 0 0 6.4 6.4l12.2-12.2A10.4 10.4 0 0 0 38.7 14.3l-6.3 6.3-5.9-1.3-1.3-5.9z"/>
+<text x="162" y="114" class="b" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-.5">Edward<tspan fill="#bff0dc">CanFixit</tspan></text>
+
+<text x="78" y="262" class="b" font-size="88" font-weight="800" fill="#ffffff" letter-spacing="-3">Handyman in</text>
+<text x="78" y="360" class="b" font-size="88" font-weight="800" fill="#ffffff" letter-spacing="-3">Charlotte, NC</text>
+<text x="80" y="438" class="b" font-size="58" font-weight="800" fill="#f9c339" letter-spacing="-1.5">Small jobs done right.</text>
+<text x="80" y="530" class="b" font-size="30" font-weight="600" fill="#e6f7f0">Text a photo for a free quote · (980) 371-3112</text>
+<text x="82" y="576" class="l" font-size="24" fill="#f9c339" letter-spacing="3">OPEN 7 DAYS · 8 AM–7 PM · CLEAR PRICE FIRST</text>
+
+<!-- symbol tiles -->
+<g transform="translate(800 250)">
+  <rect width="120" height="120" rx="34" fill="#e5f5ee"/>
+  <g transform="translate(24 24) scale(1.5)" class="ic"><rect x="7" y="7" width="34" height="31" rx="3"/><path d="M7 17.5h34M7 28h34M21 12.2h6M21 22.7h6M21 33.2h6M11 38v4.5M37 38v4.5"/></g>
+</g>
+<g transform="translate(940 250)">
+  <rect width="120" height="120" rx="34" fill="#e3f2fb"/>
+  <g transform="translate(24 24) scale(1.5)" class="ic"><path d="M17 11l7-6 7 6"/><rect x="4" y="11" width="40" height="25" rx="2.5"/><path d="M18 42h12"/></g>
+</g>
+<g transform="translate(800 390)">
+  <rect width="120" height="120" rx="34" fill="#fff8dc"/>
+  <g transform="translate(24 24) scale(1.5)" class="ic"><rect x="6" y="7" width="30" height="13" rx="3"/><path d="M36 13.5h6V27H24v5"/><rect x="20" y="32" width="8" height="12" rx="2"/></g>
+</g>
+<g transform="translate(940 390)">
+  <rect width="120" height="120" rx="34" fill="#ebeafd"/>
+  <g transform="translate(24 24) scale(1.5)" class="ic"><path d="M8 42V15l4-6 4 6v27M22 42V15l4-6 4 6v27M36 42V15l4-6 4 6v27M4 21h40M4 34h40"/></g>
+</g>
 </svg>
