@@ -5,7 +5,6 @@ Search the folder for `[[` to find anything still open. Tick each item as you go
 ## Identity and contact
 - [ ] `[[CITY]]` and `[[STATE]]` home base (for example `Charlotte` and `NC`)
 - [ ] `[[EMAIL]]`
-- [ ] `[[HOURS_SCHEMA]]` schema format with days (for example `Mo-Su 08:00-19:00`). Edward gave 8:00–19:00 but no days.
 - [ ] `[[SITE_URL]]` final site address (also in sitemap.xml and robots.txt)
 
 ## Trust facts (delete the tile or line if not provided)
