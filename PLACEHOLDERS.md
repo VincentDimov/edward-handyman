@@ -14,10 +14,6 @@ Search the folder for `[[` to find anything still open. Tick each item as you go
 - [ ] `[[SERVICE_CITY_1]]` … `[[SERVICE_CITY_8]]` as `City, ST`
 
 ## FAQ answers
-- [ ] `[[PRICING_POLICY]]` (hourly, flat per job, per project)
-- [ ] `[[MATERIALS_POLICY]]`
-- [ ] `[[SCHEDULING_POLICY]]` how fast he can come
-- [ ] `[[PAYMENT_METHODS]]`
 
 ## Photos and proof
 - [ ] Portrait of Edward (`assets/edward-placeholder.svg`)
@@ -28,3 +24,6 @@ Search the folder for `[[` to find anything still open. Tick each item as you go
 ## Tech
 - [ ] `[[FORM_ENDPOINT]]` Formspree or Netlify URL
 - [ ] Run Lighthouse on mobile and check the page weight after adding photos (WebP or AVIF, lazy-loaded)
+
+## Confirm with Edward
+- [ ] FAQ answers (pricing, materials, scheduling, payment) are drafted in neutral wording. Check they match how he really works, and add specifics (payment types, deposits, materials handling) if he wants them.
